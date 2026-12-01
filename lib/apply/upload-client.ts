@@ -1,5 +1,6 @@
 import type { LocalFileMeta } from "@/lib/schemas/application";
 import { csrfHeaders } from "@/lib/security/csrf-client";
+import { cacheUploadFile } from "./upload-cache";
 
 /** Browser helper: presign → POST multipart → return server LocalFileMeta */
 export async function uploadFileToStore(
@@ -48,6 +49,9 @@ export async function uploadFileToStore(
   if (!uploadRes.ok) {
     throw new Error("Upload failed");
   }
+
+  // Keep bytes for submit on ephemeral hosts (Vercel /tmp is per-instance).
+  await cacheUploadFile(presign.uploadId, file, kind).catch(() => undefined);
 
   return {
     uploadId: presign.uploadId,

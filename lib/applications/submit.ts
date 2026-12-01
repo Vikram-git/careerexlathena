@@ -37,14 +37,62 @@ export class ApplicationValidationError extends Error {
   }
 }
 
-async function assertTmpUpload(meta: LocalFileMeta) {
+type InlineUpload = {
+  fileName?: string;
+  mimeType?: string;
+  kind?: string;
+  base64?: string;
+  size?: number;
+};
+
+async function materializeInlineUpload(
+  meta: LocalFileMeta,
+  inline: InlineUpload | undefined,
+): Promise<Buffer | null> {
+  if (!inline?.base64) return null;
+  const mode = process.env.CAREERS_STORAGE_MODE ?? "local";
+  if (mode !== "local") return null;
+  if (typeof inline.size === "number" && inline.size > MAX_UPLOAD_BYTES) {
+    throw new ApplicationValidationError(`Upload too large: ${meta.fileName}`);
+  }
+  const body = Buffer.from(inline.base64, "base64");
+  if (body.length > MAX_UPLOAD_BYTES) {
+    throw new ApplicationValidationError(`Upload too large: ${meta.fileName}`);
+  }
+  if (meta.kind === "resume" || meta.kind === "coverLetter") {
+    const sniff = sniffDocument(body.subarray(0, 8));
+    if (!sniff.ok) {
+      throw new ApplicationValidationError(
+        `File type not allowed: ${meta.fileName}`,
+      );
+    }
+  }
   const store = getObjectStore();
   const key = tmpUploadKey(meta.uploadId, meta.fileName);
-  const head = await store.headPrivate(key);
+  await store.putPrivate(key, body, inline.mimeType ?? meta.mimeType);
+  return body;
+}
+
+async function assertTmpUpload(
+  meta: LocalFileMeta,
+  inlineUploads?: Record<string, InlineUpload>,
+) {
+  const store = getObjectStore();
+  const key = tmpUploadKey(meta.uploadId, meta.fileName);
+  let head = await store.headPrivate(key);
   if (!head) {
-    throw new ApplicationValidationError(`Upload missing: ${meta.fileName}`);
+    const body = await materializeInlineUpload(
+      meta,
+      inlineUploads?.[meta.uploadId],
+    );
+    if (!body) {
+      throw new ApplicationValidationError(
+        `Upload missing: ${meta.fileName}. Please re-upload your resume and try again.`,
+      );
+    }
+    head = { key, contentLength: body.length };
   }
-  if ((head.contentLength ?? 0) > MAX_UPLOAD_BYTES) {
+  if ((head?.contentLength ?? 0) > MAX_UPLOAD_BYTES) {
     throw new ApplicationValidationError(`Upload too large: ${meta.fileName}`);
   }
   const obj = await store.getPrivate(key);
@@ -75,7 +123,18 @@ export async function submitApplication(raw: unknown): Promise<{
   applicationId: string;
   trackingToken: string;
 }> {
-  const parsed = applicationSubmitSchema.safeParse(raw);
+  const rawObj =
+    raw && typeof raw === "object"
+      ? (raw as Record<string, unknown>)
+      : ({} as Record<string, unknown>);
+  const inlineUploads =
+    rawObj.inlineUploads && typeof rawObj.inlineUploads === "object"
+      ? (rawObj.inlineUploads as Record<string, InlineUpload>)
+      : undefined;
+  const { inlineUploads: _iu, ...rest } = rawObj;
+  void _iu;
+
+  const parsed = applicationSubmitSchema.safeParse(rest);
   if (!parsed.success) {
     throw new ApplicationValidationError("Invalid application payload", parsed.error.flatten());
   }
@@ -109,13 +168,20 @@ export async function submitApplication(raw: unknown): Promise<{
     ) {
       throw new ApplicationConflictError();
     }
+    // Local FS stores may throw differently for If-None-Match conflicts
+    if (
+      e instanceof Error &&
+      /already exists|EEXIST|Precondition/i.test(e.message)
+    ) {
+      throw new ApplicationConflictError();
+    }
     throw e;
   }
 
   // Verify + move uploads tmp → final (no shared RMW)
   const movedFiles: Array<{ kind: string; key: string; fileName: string }> = [];
   for (const meta of uploads) {
-    const tmp = await assertTmpUpload(meta);
+    const tmp = await assertTmpUpload(meta, inlineUploads);
     const finalName = kindFilename(meta.kind, meta.fileName);
     const finalKey = applicationFileKey(prefix, finalName);
     await store.putPrivate(finalKey, tmp.body, tmp.contentType);

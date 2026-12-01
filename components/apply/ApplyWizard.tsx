@@ -13,8 +13,10 @@ import {
   writeAiOptOut,
 } from "@/lib/apply/draft-storage";
 import { dialOptions, toE164 } from "@/lib/apply/phone";
+import { takeCachedUploads } from "@/lib/apply/upload-cache";
 import { uploadFileToStore } from "@/lib/apply/upload-client";
 import type { Job } from "@/lib/jobs/types";
+import type { LocalFileMeta } from "@/lib/schemas/application";
 import {
   APPLY_STEPS,
   PRIVACY_POLICY_VERSION,
@@ -253,6 +255,23 @@ export function ApplyWizard({
 
     setSubmitting(true);
     try {
+      // Autofill may populate honeypot; only reject if it has a plausible URL.
+      const hp = honeypot.trim();
+      if (hp && (/^https?:\/\//i.test(hp) || hp.includes("."))) {
+        setErrors({ _form: "Submit failed. Please try again." });
+        return;
+      }
+
+      const fileMetas: LocalFileMeta[] = [];
+      if (parsed.data.basics.resume) fileMetas.push(parsed.data.basics.resume);
+      if (parsed.data.documents.coverLetterFile) {
+        fileMetas.push(parsed.data.documents.coverLetterFile);
+      }
+      fileMetas.push(...(parsed.data.documents.otherFiles ?? []));
+      const inlineUploads = takeCachedUploads(
+        fileMetas.map((f) => f.uploadId),
+      );
+
       const csrf = await csrfHeaders().catch(
         () => ({} as Record<string, string>),
       );
@@ -262,8 +281,10 @@ export function ApplyWizard({
         headers: { "Content-Type": "application/json", ...csrf },
         body: JSON.stringify({
           ...parsed.data,
-          website: honeypot, // honeypot — must stay empty
+          website: "", // honeypot always empty in payload
           turnstileToken: turnstileToken || undefined,
+          inlineUploads:
+            Object.keys(inlineUploads).length > 0 ? inlineUploads : undefined,
         }),
       });
       const data = (await res.json()) as {
@@ -271,6 +292,7 @@ export function ApplyWizard({
         trackingToken?: string;
         error?: string;
         code?: string;
+        details?: unknown;
       };
       if (res.status === 409) {
         setErrors({
@@ -1759,13 +1781,13 @@ export function ApplyWizard({
 
         {step === 8 ? (
           <>
-            {/* Honeypot — visually hidden, not tabbable */}
+            {/* Honeypot — obscure name so browsers/password managers skip it */}
             <div className="exlc-sr-only" aria-hidden="true">
               <label>
-                Website
+                Company fax
                 <input
                   type="text"
-                  name="website"
+                  name="exlc_hp_fax"
                   tabIndex={-1}
                   autoComplete="off"
                   value={honeypot}
