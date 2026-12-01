@@ -1,0 +1,290 @@
+/*
+ * AUTO-GENERATED from design/design-tokens.json
+ * Source: https://www.exlservice.com/careers
+ * Extracted: 2026-12-01T04:09:09.185Z
+ * Do not edit by hand — run: pnpm tokens:generate
+ * Brand orange verified: true (#FB4E0B)
+ */
+
+@font-face {
+  font-family: "Yantramanav";
+  font-style: normal;
+  font-weight: 100;
+  font-display: swap;
+  src: url("/fonts/Yantramanav-100.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Yantramanav";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("/fonts/Yantramanav-300.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Yantramanav";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/Yantramanav-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Yantramanav";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/Yantramanav-500.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Yantramanav";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/Yantramanav-700.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Yantramanav";
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url("/fonts/Yantramanav-900.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "fontello";
+  font-style: normal;
+  font-weight: normal;
+  font-display: block;
+  src: url("/fonts/fontello-normal.woff2") format("woff2");
+}
+
+:root {
+  --exl-primary: #FB4E0B;
+  --exl-slate: #2e3643;
+  --exl-ink: #000000;
+  --exl-white: #ffffff;
+  --exl-neutral: #f5f5f6;
+  --exl-soft: #d5d7d9;
+  --exl-black: #000000;
+  --exl-tab: #787878;
+  --exl-light-blue: #EDF9FD;
+  --exl-shade-1: #434A56;
+  --primary-orange: #FB4E0B;
+  --exl-primary-hover: #EC5217;
+  --exl-nav-muted: #6A7282;
+  --exl-label-muted: #6D727B;
+  --exl-soft-border: #D5D7D9;
+  --exl-header-height: 80px;
+  --exl-header-z: 999;
+  --exl-container-max: 1440px;
+  --exl-container-pad: 40px;
+  --exl-font-sans: "Yantramanav", sans-serif;
+  --exl-transition-btn: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+  --exl-slick-ease: cubic-bezier(0.87, 0.03, 0.41, 0.9);
+  --exl-slick-speed: 800ms;
+  --exl-slick-autoplay: 10000ms;
+  --exl-radius-input: 6px;
+  --exl-type-h1-family: var(--exl-font-sans);
+  --exl-type-h1-size: 70px;
+  --exl-type-h1-weight: 300;
+  --exl-type-h1-line: 84px;
+  --exl-type-h1-tracking: -0.7px;
+  --exl-type-h1-transform: none;
+  --exl-type-h1-color: #000000;
+  --exl-type-h2-family: var(--exl-font-sans);
+  --exl-type-h2-size: 12px;
+  --exl-type-h2-weight: 500;
+  --exl-type-h2-line: 16px;
+  --exl-type-h2-tracking: normal;
+  --exl-type-h2-transform: uppercase;
+  --exl-type-h2-color: #6D727B;
+  --exl-type-h3-family: var(--exl-font-sans);
+  --exl-type-h3-size: 21px;
+  --exl-type-h3-weight: 500;
+  --exl-type-h3-line: 25px;
+  --exl-type-h3-tracking: -0.2px;
+  --exl-type-h3-transform: none;
+  --exl-type-h3-color: #FFFFFF;
+  --exl-type-h4-family: var(--exl-font-sans);
+  --exl-type-h4-size: 25px;
+  --exl-type-h4-weight: 300;
+  --exl-type-h4-line: 32px;
+  --exl-type-h4-tracking: normal;
+  --exl-type-h4-transform: none;
+  --exl-type-h4-color: #FB4E0B;
+  --exl-type-h5-family: var(--exl-font-sans);
+  --exl-type-h5-size: 21px;
+  --exl-type-h5-weight: 300;
+  --exl-type-h5-line: 26px;
+  --exl-type-h5-tracking: normal;
+  --exl-type-h5-transform: none;
+  --exl-type-h5-color: #FB4E0B;
+  --exl-type-p-family: var(--exl-font-sans);
+  --exl-type-p-size: 16px;
+  --exl-type-p-weight: 400;
+  --exl-type-p-line: 20px;
+  --exl-type-p-tracking: normal;
+  --exl-type-p-transform: none;
+  --exl-type-p-color: #000000;
+  --exl-type-a-family: var(--exl-font-sans);
+  --exl-type-a-size: 18px;
+  --exl-type-a-weight: 300;
+  --exl-type-a-line: 21.6px;
+  --exl-type-a-tracking: normal;
+  --exl-type-a-transform: none;
+  --exl-type-a-color: #FB4E0B;
+  --exl-type-button-family: var(--exl-font-sans);
+  --exl-type-button-size: 12.5px;
+  --exl-type-button-weight: 300;
+  --exl-type-button-line: 12.5px;
+  --exl-type-button-tracking: normal;
+  --exl-type-button-transform: none;
+  --exl-type-button-color: #000000;
+  --exl-type-label-family: var(--exl-font-sans);
+  --exl-type-label-size: 18px;
+  --exl-type-label-weight: 300;
+  --exl-type-label-line: 21.6px;
+  --exl-type-label-tracking: normal;
+  --exl-type-label-transform: none;
+  --exl-type-label-color: #000000;
+  --exl-type-input-family: var(--exl-font-sans);
+  --exl-type-input-size: 18px;
+  --exl-type-input-weight: 300;
+  --exl-type-input-line: 22.5px;
+  --exl-type-input-tracking: normal;
+  --exl-type-input-transform: none;
+  --exl-type-input-color: #000000;
+  --exl-type-select-family: var(--exl-font-sans);
+  --exl-type-select-size: 18px;
+  --exl-type-select-weight: 300;
+  --exl-type-select-line: normal;
+  --exl-type-select-tracking: normal;
+  --exl-type-select-transform: none;
+  --exl-type-select-color: #000000;
+  --exl-type-nav-family: var(--exl-font-sans);
+  --exl-type-nav-size: 18px;
+  --exl-type-nav-weight: 300;
+  --exl-type-nav-line: 21.6px;
+  --exl-type-nav-tracking: normal;
+  --exl-type-nav-transform: none;
+  --exl-type-nav-color: #000000;
+  --exl-type-nav-link-family: var(--exl-font-sans);
+  --exl-type-nav-link-size: 12.5px;
+  --exl-type-nav-link-weight: 300;
+  --exl-type-nav-link-line: 15px;
+  --exl-type-nav-link-tracking: normal;
+  --exl-type-nav-link-transform: none;
+  --exl-type-nav-link-color: #FB4E0B;
+  --exl-type-btn-class-family: var(--exl-font-sans);
+  --exl-type-btn-class-size: 16px;
+  --exl-type-btn-class-weight: 400;
+  --exl-type-btn-class-line: 20px;
+  --exl-type-btn-class-tracking: normal;
+  --exl-type-btn-class-transform: none;
+  --exl-type-btn-class-color: #6A7282;
+  --exl-type-card-family: var(--exl-font-sans);
+  --exl-type-card-size: 22px;
+  --exl-type-card-weight: 300;
+  --exl-type-card-line: 28px;
+  --exl-type-card-tracking: normal;
+  --exl-type-card-transform: none;
+  --exl-type-card-color: #000000;
+  --exl-type-header-family: var(--exl-font-sans);
+  --exl-type-header-size: 18px;
+  --exl-type-header-weight: 300;
+  --exl-type-header-line: 21.6px;
+  --exl-type-header-tracking: normal;
+  --exl-type-header-transform: none;
+  --exl-type-header-color: #000000;
+  --exl-type-footer-family: var(--exl-font-sans);
+  --exl-type-footer-size: 18px;
+  --exl-type-footer-weight: 300;
+  --exl-type-footer-line: 21.6px;
+  --exl-type-footer-tracking: normal;
+  --exl-type-footer-transform: none;
+  --exl-type-footer-color: #2E3643;
+  --exl-type-hero-family: var(--exl-font-sans);
+  --exl-type-hero-size: 18px;
+  --exl-type-hero-weight: 300;
+  --exl-type-hero-line: 21.6px;
+  --exl-type-hero-tracking: normal;
+  --exl-type-hero-transform: none;
+  --exl-type-hero-color: #000000;
+  --exl-type-hero-heading-family: var(--exl-font-sans);
+  --exl-type-hero-heading-size: 70px;
+  --exl-type-hero-heading-weight: 300;
+  --exl-type-hero-heading-line: 84px;
+  --exl-type-hero-heading-tracking: -0.7px;
+  --exl-type-hero-heading-transform: none;
+  --exl-type-hero-heading-color: #000000;
+  --exl-type-section-heading-family: var(--exl-font-sans);
+  --exl-type-section-heading-size: 12px;
+  --exl-type-section-heading-weight: 500;
+  --exl-type-section-heading-line: 16px;
+  --exl-type-section-heading-tracking: normal;
+  --exl-type-section-heading-transform: uppercase;
+  --exl-type-section-heading-color: #6D727B;
+  --exl-type-carousel-item-family: var(--exl-font-sans);
+  --exl-type-carousel-item-size: 18px;
+  --exl-type-carousel-item-weight: 300;
+  --exl-type-carousel-item-line: 21.6px;
+  --exl-type-carousel-item-tracking: normal;
+  --exl-type-carousel-item-transform: none;
+  --exl-type-carousel-item-color: #000000;
+  --exl-surface-header-color: #000000;
+  --exl-surface-header-bg: transparent;
+  --exl-surface-header-border: #000000;
+  --exl-surface-header-radius: 0px;
+  --exl-surface-nav-color: #000000;
+  --exl-surface-nav-bg: #FFFFFF;
+  --exl-surface-nav-border: transparent;
+  --exl-surface-nav-radius: 0px;
+  --exl-surface-body-color: #000000;
+  --exl-surface-body-bg: #FFFFFF;
+  --exl-surface-body-border: #000000;
+  --exl-surface-body-radius: 0px;
+  --exl-surface-footer-color: #2E3643;
+  --exl-surface-footer-bg: #FFFFFF;
+  --exl-surface-footer-border: #2E3643;
+  --exl-surface-footer-radius: 0px;
+  --exl-surface-hero-color: #000000;
+  --exl-surface-hero-bg: transparent;
+  --exl-surface-hero-border: #000000;
+  --exl-surface-hero-radius: 0px;
+  --exl-surface-button-primary-candidate-color: #6A7282;
+  --exl-surface-button-primary-candidate-bg: transparent;
+  --exl-surface-button-primary-candidate-border: #6A7282;
+  --exl-surface-button-primary-candidate-radius: 0px;
+  --exl-surface-link-color: #FB4E0B;
+  --exl-surface-link-bg: transparent;
+  --exl-surface-link-border: #FB4E0B;
+  --exl-surface-link-radius: 0px;
+  --exl-surface-card-color: #000000;
+  --exl-surface-card-bg: transparent;
+  --exl-surface-card-border: #000000;
+  --exl-surface-card-radius: 0px;
+  --exl-surface-input-color: #000000;
+  --exl-surface-input-bg: transparent;
+  --exl-surface-input-border: #000000;
+  --exl-surface-input-radius: 6px;
+  --exl-surface-select-color: #000000;
+  --exl-surface-select-bg: #FFFFFF;
+  --exl-surface-select-border: #767676;
+  --exl-surface-select-radius: 0px;
+  --exl-surface-notice-alert-color: #000000;
+  --exl-surface-notice-alert-bg: #EDF9FD;
+  --exl-surface-notice-alert-border: #000000;
+  --exl-surface-notice-alert-radius: 0px;
+}
+
+/* Reduced-motion: consumers must gate animations with this media query */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --exl-slick-speed: 0.01ms;
+    --exl-transition-btn: none;
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "updatedAt": "2026-03-01T00:00:00.000Z",
+  "departments": [
+    "Analytics",
+    "Data Science",
+    "Digital Engineering",
+    "Operations",
+    "Finance & Accounting",
+    "Healthcare",
+    "Insurance",
+    "Technology",
+    "Human Resources",
+    "Sales"
+  ],
+  "employmentTypes": [
+    { "id": "full-time", "label": "Full-time" },
+    { "id": "part-time", "label": "Part-time" },
+    { "id": "contract", "label": "Contract" },
+    { "id": "internship", "label": "Internship" }
+  ],
+  "workModes": [
+    { "id": "onsite", "label": "On-site" },
+    { "id": "hybrid", "label": "Hybrid" },
+    { "id": "remote", "label": "Remote" }
+  ],
+  "skills": [
+    "Python",
+    "SQL",
+    "AWS",
+    "Azure",
+    "React",
+    "TypeScript",
+    "Machine Learning",
+    "Data Analytics",
+    "Tableau",
+    "Power BI",
+    "Java",
+    "Spark",
+    "Kubernetes",
+    "Salesforce",
+    "Communication",
+    "Agile",
+    "Underwriting",
+    "Claims",
+    "Healthcare Operations",
+    "RPA"
+  ],
+  "regions": [
+    {
+      "id": "americas",
+      "label": "Americas",
+      "countries": [
+        { "code": "CA", "name": "Canada" },
+        { "code": "CO", "name": "Colombia" },
+        { "code": "MX", "name": "Mexico" },
+        { "code": "US", "name": "United States" }
+      ]
+    },
+    {
+      "id": "emea",
+      "label": "EMEA",
+      "countries": [
+        { "code": "BG", "name": "Bulgaria" },
+        { "code": "CZ", "name": "Czech Republic" },
+        { "code": "IE", "name": "Ireland" },
+        { "code": "RO", "name": "Romania" },
+        { "code": "ZA", "name": "South Africa" },
+        { "code": "GB", "name": "United Kingdom" }
+      ]
+    },
+    {
+      "id": "apac",
+      "label": "APAC",
+      "countries": [
+        { "code": "AU", "name": "Australia" },
+        { "code": "IN", "name": "India" },
+        { "code": "PH", "name": "Philippines" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "id": "ATH-JOB-0005",
+  "slug": "ml-engineer-pdm-chennai",
+  "title": "ML Engineer — Predictive Maintenance",
+  "department": "Data Science",
+  "employmentType": "full-time",
+  "workMode": "hybrid",
+  "country": "India",
+  "countryCode": "IN",
+  "location": "Chennai",
+  "region": "apac",
+  "experienceMinYears": 3,
+  "experienceMaxYears": 8,
+  "skills": ["Python", "Time Series", "PdM", "IoT", "RUL"],
+  "postedAt": "2026-03-01T10:20:00.000Z",
+  "status": "open",
+  "descriptionHtml": "<p>Predict asset risk at ExlAthena and tie RUL to capacity and customer promises on the same graph as demand and inventory.</p>",
+  "responsibilities": [
+    "Build RUL and anomaly models from MES/historian and IoT telemetry.",
+    "Feed PdM risk into MPS/MRP resequencing recommendations.",
+    "Ship explainable alerts with evidence for planner approval."
+  ],
+  "requirements": [
+    "3+ years ML engineering with time-series or industrial data.",
+    "Strong Python; experience with PdM or reliability analytics preferred.",
+    "Comfort collaborating with production planning teams."
+  ],
+  "screeningQuestions": [
+    {
+      "id": "work_auth",
+      "type": "yesno",
+      "label": "Are you authorized to work in India without sponsorship?",
+      "required": true
+    },
+    {
+      "id": "relocate",
+      "type": "yesno",
+      "label": "Are you willing to work hybrid from Chennai?",
+      "required": false
+    },
+    {
+      "id": "notice",
+      "type": "single",
+      "label": "What is your notice period?",
+      "required": true,
+      "options": ["Immediate", "15 days", "30 days", "60 days", "90+ days"]
+    }
+  ]
+}

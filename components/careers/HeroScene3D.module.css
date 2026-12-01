@@ -1,0 +1,132 @@
+.wrap {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.glow {
+  position: absolute;
+  width: min(70vw, 780px);
+  height: min(70vw, 780px);
+  top: 50%;
+  left: 62%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(251, 78, 11, 0.2) 0%,
+    rgba(251, 78, 11, 0.07) 42%,
+    transparent 70%
+  );
+  filter: blur(8px);
+  animation: heroGlowPulse 3.4s ease-in-out infinite;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ring {
+  position: absolute;
+  width: min(52vw, 560px);
+  height: min(52vw, 560px);
+  top: 50%;
+  left: 62%;
+  margin-top: calc(min(52vw, 560px) / -2);
+  margin-left: calc(min(52vw, 560px) / -2);
+  border: 2px solid rgba(251, 78, 11, 0.42);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 1px rgba(251, 78, 11, 0.1) inset,
+    0 0 48px rgba(251, 78, 11, 0.14);
+  transform: rotateX(68deg) rotateZ(0deg);
+  transform-style: preserve-3d;
+  animation: heroRingSpin 14s linear infinite;
+}
+
+.ringB {
+  width: min(64vw, 700px);
+  height: min(64vw, 700px);
+  margin-top: calc(min(64vw, 700px) / -2);
+  margin-left: calc(min(64vw, 700px) / -2);
+  border-color: rgba(46, 54, 67, 0.24);
+  animation-duration: 22s;
+  animation-direction: reverse;
+  box-shadow: 0 0 32px rgba(46, 54, 67, 0.08);
+}
+
+/* Keep left copy readable over the full-screen scene */
+.veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.42) 28%,
+    rgba(255, 255, 255, 0.08) 52%,
+    transparent 68%
+  );
+  pointer-events: none;
+}
+
+@keyframes heroRingSpin {
+  from {
+    transform: rotateX(68deg) rotateZ(0deg);
+  }
+  to {
+    transform: rotateX(68deg) rotateZ(360deg);
+  }
+}
+
+@keyframes heroGlowPulse {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+}
+
+@media (max-width: 760px) {
+  .glow,
+  .ring,
+  .ringB {
+    left: 50%;
+  }
+
+  .veil {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.78) 0%,
+      rgba(255, 255, 255, 0.35) 42%,
+      rgba(255, 255, 255, 0.08) 70%,
+      transparent 100%
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring,
+  .ringB,
+  .glow {
+    animation: none !important;
+  }
+}

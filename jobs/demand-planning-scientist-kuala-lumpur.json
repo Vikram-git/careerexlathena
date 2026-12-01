@@ -1,0 +1,49 @@
+{
+  "id": "ATH-JOB-0002",
+  "slug": "demand-planning-scientist-kuala-lumpur",
+  "title": "Demand Planning Scientist",
+  "department": "Data Science",
+  "employmentType": "full-time",
+  "workMode": "hybrid",
+  "country": "Malaysia",
+  "countryCode": "MY",
+  "location": "Kuala Lumpur",
+  "region": "apac",
+  "experienceMinYears": 4,
+  "experienceMaxYears": 10,
+  "skills": ["Forecasting", "Python", "Causal ML", "S&OP", "SQL"],
+  "postedAt": "2026-03-01T10:05:00.000Z",
+  "status": "open",
+  "descriptionHtml": "<p>Build causal demand plans at <strong>ExlAthena</strong> in Kuala Lumpur — constrained into BOM, capacity, and lead-time honesty before buy/make.</p>",
+  "responsibilities": [
+    "Own statistical + causal forecasting for manufacturing SKUs.",
+    "Connect consensus demand into procurement and production plans on the graph.",
+    "Explain bias, MAPE, and spike scenarios to planners before write-back."
+  ],
+  "requirements": [
+    "4+ years in demand forecasting or S&OP analytics.",
+    "Strong Python/SQL; experience with causal or hierarchical forecasting preferred.",
+    "Manufacturing or CPG supply-chain background is a plus."
+  ],
+  "screeningQuestions": [
+    {
+      "id": "work_auth",
+      "type": "yesno",
+      "label": "Are you authorized to work in Malaysia without sponsorship?",
+      "required": true
+    },
+    {
+      "id": "relocate",
+      "type": "yesno",
+      "label": "Are you willing to work hybrid from Kuala Lumpur?",
+      "required": false
+    },
+    {
+      "id": "notice",
+      "type": "single",
+      "label": "What is your notice period?",
+      "required": true,
+      "options": ["Immediate", "15 days", "30 days", "60 days", "90+ days"]
+    }
+  ]
+}

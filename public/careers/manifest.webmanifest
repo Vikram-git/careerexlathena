@@ -1,0 +1,16 @@
+{
+  "name": "ExlAthena Careers",
+  "short_name": "ExlAthena",
+  "start_url": "/careers",
+  "scope": "/careers/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#FB4E0B",
+  "icons": [
+    {
+      "src": "/brand/exlathena-logo.png",
+      "sizes": "250x37",
+      "type": "image/png"
+    }
+  ]
+}

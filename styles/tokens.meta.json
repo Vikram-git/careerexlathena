@@ -1,0 +1,24 @@
+{
+  "generatedAt": "2026-12-01T04:36:07.486Z",
+  "source": "design/design-tokens.json",
+  "referenceUrl": "https://www.exlservice.com/careers",
+  "brandOrange": "#FB4E0B",
+  "brandOrangeVerified": true,
+  "slick": {
+    "autoplay": true,
+    "autoplaySpeed": 10000,
+    "speed": 800,
+    "fade": true,
+    "dots": true,
+    "arrows": false,
+    "cssEase": "cubic-bezier(0.87, 0.03, 0.41, 0.9)",
+    "slidesToShow": 1
+  },
+  "libraries": [
+    "slick",
+    "aos",
+    "gsap",
+    "bootstrap5",
+    "jquery"
+  ]
+}

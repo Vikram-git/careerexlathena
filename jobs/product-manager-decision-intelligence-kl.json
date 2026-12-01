@@ -1,0 +1,49 @@
+{
+  "id": "ATH-JOB-0007",
+  "slug": "product-manager-decision-intelligence-kl",
+  "title": "Product Manager — Decision Intelligence",
+  "department": "Product",
+  "employmentType": "full-time",
+  "workMode": "hybrid",
+  "country": "Malaysia",
+  "countryCode": "MY",
+  "location": "Kuala Lumpur",
+  "region": "apac",
+  "experienceMinYears": 5,
+  "experienceMaxYears": 12,
+  "skills": ["Product Management", "Supply Chain", "B2B SaaS", "Roadmaps"],
+  "postedAt": "2026-03-01T10:30:00.000Z",
+  "status": "open",
+  "descriptionHtml": "<p>Own ExlAthena decision-intelligence outcomes in Kuala Lumpur — from signal to prescribe-and-approve across planning modules.</p>",
+  "responsibilities": [
+    "Prioritize roadmap across demand, production, inventory, and control tower.",
+    "Define explainability and governance requirements with customers.",
+    "Partner with engineering and science to ship measurable OTIF impact."
+  ],
+  "requirements": [
+    "5+ years product management in B2B SaaS or industrial software.",
+    "Supply-chain or manufacturing domain fluency.",
+    "Comfortable with discovery workshops and executive storytelling."
+  ],
+  "screeningQuestions": [
+    {
+      "id": "work_auth",
+      "type": "yesno",
+      "label": "Are you authorized to work in Malaysia without sponsorship?",
+      "required": true
+    },
+    {
+      "id": "relocate",
+      "type": "yesno",
+      "label": "Are you willing to work hybrid from Kuala Lumpur?",
+      "required": false
+    },
+    {
+      "id": "notice",
+      "type": "single",
+      "label": "What is your notice period?",
+      "required": true,
+      "options": ["Immediate", "15 days", "30 days", "60 days", "90+ days"]
+    }
+  ]
+}

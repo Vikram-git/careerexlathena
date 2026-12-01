@@ -1,0 +1,139 @@
+{
+  "meta": {
+    "sourceUrl": "https://www.exlathena.com/",
+    "title": "Careers at ExlAthena | Supply chain & manufacturing AI",
+    "privacyNoticeUrl": "https://www.exlathena.com/#privacy",
+    "cookiePolicyUrl": "https://www.exlathena.com/#cookies",
+    "accessibilityUrl": "https://www.exlathena.com/#accessibility"
+  },
+  "hero": {
+    "eyebrowCaret": true,
+    "heading": "Build the supply chain brain",
+    "tagline": "Join ExlAthena — demand, production, inventory, and live tracking on one knowledge graph.",
+    "exploreLabel": "Explore jobs in:",
+    "countryPlaceholder": "Select country",
+    "backgroundImage": "/careers/media/hero-careers.png",
+    "backgroundImageWebp": "/careers/media/hero-careers.png"
+  },
+  "sectionNav": [
+    { "id": "overview", "label": "Overview" },
+    { "id": "opportunities", "label": "Open opportunities" },
+    { "id": "why-exl", "label": "Why ExlAthena" },
+    { "id": "testimonials", "label": "Voices" }
+  ],
+  "overview": {
+    "eyebrow": "Overview",
+    "heading": "Careers at ExlAthena",
+    "paragraphs": [
+      "ExlAthena is supply chain and manufacturing decision intelligence — demand planning, production planning, inventory optimization, GIS live tracking, fleet, physical AI, and predictive maintenance on one knowledge graph.",
+      "We operate from Kuala Lumpur, Chennai, and Mumbai. You’ll ship explainable next-best actions with human-in-the-loop governance — not another orphan dashboard."
+    ]
+  },
+  "opportunities": {
+    "eyebrow": "Open opportunities",
+    "heading": "Roles that move the network",
+    "regions": [
+      {
+        "id": "apac",
+        "label": "APAC",
+        "countries": [
+          { "code": "MY", "name": "Malaysia" },
+          { "code": "IN", "name": "India" }
+        ]
+      }
+    ]
+  },
+  "notices": [
+    {
+      "id": "fraud",
+      "title": "Notice regarding fraudulent job offers",
+      "body": "ExlAthena never asks candidates for payment, cryptocurrency, or personal banking details to “secure” a role. Official outreach comes from @exlathena.com addresses. Report suspicious messages to info@exlathena.com."
+    },
+    {
+      "id": "ai-disclosure",
+      "title": "AI disclosure",
+      "body": "ExlAthena may use AI to help match your profile to open roles. Final hiring decisions are always made by people after reviewing your full application. You may opt out of AI screening; opting out does not hurt your candidacy.",
+      "optOutLabel": "I opt out of AI screening for future applications on this device",
+      "optOutStorageKey": "exlc-ai-screening-opt-out"
+    },
+    {
+      "id": "impersonation",
+      "title": "Application and interview impersonation warning",
+      "body": "Impersonating another person when applying or interviewing for ExlAthena is prohibited and may result in rejection, rescinded offers, termination, and legal action."
+    }
+  ],
+  "beWhoYouAre": {
+    "slides": [
+      {
+        "heading": "One graph. Real ownership.",
+        "body": "Own a slice of the living model — SKU, plant, supplier, lane — and see your work change OTIF the same week."
+      },
+      {
+        "heading": "Human in the loop",
+        "body": "We prescribe; planners approve. Build products that cite signals, models, and thresholds — ready for audit."
+      },
+      {
+        "heading": "Ship where the network runs",
+        "body": "Collaborate across Kuala Lumpur, Chennai, and Mumbai with manufacturing and logistics customers worldwide."
+      }
+    ]
+  },
+  "whyExl": {
+    "eyebrow": "Why ExlAthena",
+    "cards": [
+      {
+        "title": "Live knowledge graph",
+        "body": "Orders, BOM, routing, capacity, suppliers, and assets stay one connected object — not a monthly extract."
+      },
+      {
+        "title": "Explainable decisions",
+        "body": "Every next-best action cites the signals and thresholds behind it. Governance is product, not paperwork."
+      },
+      {
+        "title": "Plant to ocean lane",
+        "body": "Demand, MPS/MRP, multi-echelon inventory, GIS tracking, and PdM share the same constraint set."
+      },
+      {
+        "title": "Standards-aware",
+        "body": "Work maps cleanly to SCOR, GSCF, APQC, SKOS, and OKS so KPIs stay comparable across sites."
+      }
+    ]
+  },
+  "videoBand": {
+    "desktopImage": "/careers/media/hero-careers.png",
+    "mobileImage": "/careers/media/hero-careers.png",
+    "alt": "ExlAthena supply chain decision intelligence",
+    "ctaLabel": "Browse open jobs",
+    "ctaHref": "/careers#opportunities"
+  },
+  "testimonials": {
+    "eyebrow": "Voices",
+    "heading": "What the team is building",
+    "backgroundVideo": "",
+    "items": [
+      {
+        "quote": "We don’t ship another dashboard. We ship an approved action on the graph — expedite, resequence, reallocate — with the evidence attached.",
+        "name": "ExlAthena product team",
+        "role": "Decision intelligence",
+        "videoUrl": "https://www.exlathena.com/"
+      }
+    ]
+  },
+  "equalOpportunity": {
+    "heading": "ExlAthena is an equal opportunity employer",
+    "paragraphs": [
+      "We hire for craft and curiosity. We do not discriminate based on age, disability, ethnicity, gender, gender identity and expression, religion, or sexual orientation.",
+      "If you need an accommodation during the application or interview process, email info@exlathena.com and we will work with you."
+    ]
+  },
+  "otherLinks": [
+    {
+      "label": "Product overview",
+      "href": "https://www.exlathena.com/"
+    },
+    {
+      "label": "Contact / demo",
+      "href": "mailto:info@exlathena.com"
+    }
+  ]
+}

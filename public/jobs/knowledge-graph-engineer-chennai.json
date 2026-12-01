@@ -1,0 +1,61 @@
+{
+  "id": "ATH-JOB-0001",
+  "slug": "knowledge-graph-engineer-chennai",
+  "title": "Knowledge Graph Engineer",
+  "department": "Platform Engineering",
+  "employmentType": "full-time",
+  "workMode": "hybrid",
+  "country": "India",
+  "countryCode": "IN",
+  "location": "Chennai",
+  "region": "apac",
+  "experienceMinYears": 3,
+  "experienceMaxYears": 8,
+  "skills": [
+    "Knowledge Graphs",
+    "Python",
+    "Neo4j",
+    "SPARQL",
+    "Ontology"
+  ],
+  "postedAt": "2026-03-01T10:00:00.000Z",
+  "status": "open",
+  "descriptionHtml": "<p>Join <strong>ExlAthena</strong> in Chennai to grow the living ontology powering demand, production, inventory, and live tracking — SKU, BOM, routing, assets, and lanes as one causal model.</p>",
+  "responsibilities": [
+    "Model entities, relations, and constraints for manufacturing and logistics domains.",
+    "Ingest ERP/MES/IoT signals into the graph with stewardship and change control.",
+    "Partner with planners so impact analysis and next-best actions stay explainable."
+  ],
+  "requirements": [
+    "3+ years building graph or semantic data platforms.",
+    "Hands-on with Python and at least one graph store (Neo4j, RDF, or similar).",
+    "Comfort with manufacturing or supply-chain data models is a plus."
+  ],
+  "screeningQuestions": [
+    {
+      "id": "work_auth",
+      "type": "yesno",
+      "label": "Are you authorized to work in India without sponsorship?",
+      "required": true
+    },
+    {
+      "id": "relocate",
+      "type": "yesno",
+      "label": "Are you willing to work hybrid from Chennai?",
+      "required": false
+    },
+    {
+      "id": "notice",
+      "type": "single",
+      "label": "What is your notice period?",
+      "required": true,
+      "options": [
+        "Immediate",
+        "15 days",
+        "30 days",
+        "60 days",
+        "90+ days"
+      ]
+    }
+  ]
+}

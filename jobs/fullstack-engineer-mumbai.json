@@ -1,0 +1,49 @@
+{
+  "id": "ATH-JOB-0003",
+  "slug": "fullstack-engineer-mumbai",
+  "title": "Full Stack Engineer",
+  "department": "Product Engineering",
+  "employmentType": "full-time",
+  "workMode": "hybrid",
+  "country": "India",
+  "countryCode": "IN",
+  "location": "Mumbai",
+  "region": "apac",
+  "experienceMinYears": 3,
+  "experienceMaxYears": 7,
+  "skills": ["TypeScript", "React", "Node.js", "APIs", "Postgres"],
+  "postedAt": "2026-03-01T10:10:00.000Z",
+  "status": "open",
+  "descriptionHtml": "<p>Ship ExlAthena control-tower and planning UX from Mumbai — live exceptions, GIS, and approve flows with governed write-back.</p>",
+  "responsibilities": [
+    "Build React/Next experiences for planners and network operators.",
+    "Design APIs that surface graph-backed recommendations with evidence.",
+    "Keep latency low for live tracking and exception streams."
+  ],
+  "requirements": [
+    "3+ years full-stack with TypeScript.",
+    "Experience with React and Node (or similar).",
+    "Interest in industrial or logistics products is a plus."
+  ],
+  "screeningQuestions": [
+    {
+      "id": "work_auth",
+      "type": "yesno",
+      "label": "Are you authorized to work in India without sponsorship?",
+      "required": true
+    },
+    {
+      "id": "relocate",
+      "type": "yesno",
+      "label": "Are you willing to work hybrid from Mumbai?",
+      "required": false
+    },
+    {
+      "id": "notice",
+      "type": "single",
+      "label": "What is your notice period?",
+      "required": true,
+      "options": ["Immediate", "15 days", "30 days", "60 days", "90+ days"]
+    }
+  ]
+}

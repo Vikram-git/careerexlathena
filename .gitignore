@@ -1,0 +1,16 @@
+node_modules/
+.DS_Store
+dist/
+.next/
+out/
+coverage/
+playwright-report/
+test-results/
+e2e/visual-output/
+cdk.out/
+*.log
+.env
+.env.local
+.env.*.local
+!.env.example
+.data/

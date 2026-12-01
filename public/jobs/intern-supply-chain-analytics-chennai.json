@@ -1,0 +1,49 @@
+{
+  "id": "ATH-JOB-0008",
+  "slug": "intern-supply-chain-analytics-chennai",
+  "title": "Intern — Supply Chain Analytics",
+  "department": "Analytics",
+  "employmentType": "internship",
+  "workMode": "hybrid",
+  "country": "India",
+  "countryCode": "IN",
+  "location": "Chennai",
+  "region": "apac",
+  "experienceMinYears": 0,
+  "experienceMaxYears": 1,
+  "skills": ["Python", "SQL", "Excel", "Analytics"],
+  "postedAt": "2026-03-01T10:35:00.000Z",
+  "status": "open",
+  "descriptionHtml": "<p>Intern with ExlAthena in Chennai on supply-chain analytics — help turn ERP/MES history into graph-ready insights for planning teams.</p>",
+  "responsibilities": [
+    "Support data prep for demand, inventory, and exception analytics.",
+    "Build lightweight dashboards and validation notebooks.",
+    "Learn how SCOR-aligned processes show up in the product."
+  ],
+  "requirements": [
+    "Currently pursuing a degree in engineering, analytics, or supply chain.",
+    "Working knowledge of Python or SQL.",
+    "Curiosity about manufacturing and logistics operations."
+  ],
+  "screeningQuestions": [
+    {
+      "id": "work_auth",
+      "type": "yesno",
+      "label": "Are you authorized to work / intern in India?",
+      "required": true
+    },
+    {
+      "id": "relocate",
+      "type": "yesno",
+      "label": "Can you join hybrid in Chennai for the internship term?",
+      "required": true
+    },
+    {
+      "id": "notice",
+      "type": "single",
+      "label": "When can you start?",
+      "required": true,
+      "options": ["Immediate", "15 days", "30 days", "60 days", "90+ days"]
+    }
+  ]
+}

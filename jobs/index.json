@@ -1,0 +1,187 @@
+{
+  "updatedAt": "2026-12-01T04:40:08.863Z",
+  "jobs": [
+    {
+      "id": "ATH-JOB-0008",
+      "slug": "intern-supply-chain-analytics-chennai",
+      "title": "Intern — Supply Chain Analytics",
+      "department": "Analytics",
+      "employmentType": "internship",
+      "workMode": "hybrid",
+      "country": "India",
+      "countryCode": "IN",
+      "location": "Chennai",
+      "region": "apac",
+      "experienceMinYears": 0,
+      "experienceMaxYears": 1,
+      "skills": [
+        "Python",
+        "SQL",
+        "Excel",
+        "Analytics"
+      ],
+      "postedAt": "2026-03-01T10:35:00.000Z",
+      "status": "open"
+    },
+    {
+      "id": "ATH-JOB-0007",
+      "slug": "product-manager-decision-intelligence-kl",
+      "title": "Product Manager — Decision Intelligence",
+      "department": "Product",
+      "employmentType": "full-time",
+      "workMode": "hybrid",
+      "country": "Malaysia",
+      "countryCode": "MY",
+      "location": "Kuala Lumpur",
+      "region": "apac",
+      "experienceMinYears": 5,
+      "experienceMaxYears": 12,
+      "skills": [
+        "Product Management",
+        "Supply Chain",
+        "B2B SaaS",
+        "Roadmaps"
+      ],
+      "postedAt": "2026-03-01T10:30:00.000Z",
+      "status": "open"
+    },
+    {
+      "id": "ATH-JOB-0006",
+      "slug": "gis-tracking-engineer-mumbai",
+      "title": "GIS / Live Tracking Engineer",
+      "department": "Platform Engineering",
+      "employmentType": "full-time",
+      "workMode": "hybrid",
+      "country": "India",
+      "countryCode": "IN",
+      "location": "Mumbai",
+      "region": "apac",
+      "experienceMinYears": 3,
+      "experienceMaxYears": 7,
+      "skills": [
+        "GIS",
+        "AIS",
+        "GPS",
+        "Geofencing",
+        "TypeScript"
+      ],
+      "postedAt": "2026-03-01T10:25:00.000Z",
+      "status": "open"
+    },
+    {
+      "id": "ATH-JOB-0005",
+      "slug": "ml-engineer-pdm-chennai",
+      "title": "ML Engineer — Predictive Maintenance",
+      "department": "Data Science",
+      "employmentType": "full-time",
+      "workMode": "hybrid",
+      "country": "India",
+      "countryCode": "IN",
+      "location": "Chennai",
+      "region": "apac",
+      "experienceMinYears": 3,
+      "experienceMaxYears": 8,
+      "skills": [
+        "Python",
+        "Time Series",
+        "PdM",
+        "IoT",
+        "RUL"
+      ],
+      "postedAt": "2026-03-01T10:20:00.000Z",
+      "status": "open"
+    },
+    {
+      "id": "ATH-JOB-0004",
+      "slug": "supply-chain-solutions-consultant-kuala-lumpur",
+      "title": "Supply Chain Solutions Consultant",
+      "department": "Customer Solutions",
+      "employmentType": "full-time",
+      "workMode": "hybrid",
+      "country": "Malaysia",
+      "countryCode": "MY",
+      "location": "Kuala Lumpur",
+      "region": "apac",
+      "experienceMinYears": 5,
+      "experienceMaxYears": 12,
+      "skills": [
+        "SCOR",
+        "S&OP",
+        "ERP",
+        "Change Management",
+        "Workshops"
+      ],
+      "postedAt": "2026-03-01T10:15:00.000Z",
+      "status": "open"
+    },
+    {
+      "id": "ATH-JOB-0003",
+      "slug": "fullstack-engineer-mumbai",
+      "title": "Full Stack Engineer",
+      "department": "Product Engineering",
+      "employmentType": "full-time",
+      "workMode": "hybrid",
+      "country": "India",
+      "countryCode": "IN",
+      "location": "Mumbai",
+      "region": "apac",
+      "experienceMinYears": 3,
+      "experienceMaxYears": 7,
+      "skills": [
+        "TypeScript",
+        "React",
+        "Node.js",
+        "APIs",
+        "Postgres"
+      ],
+      "postedAt": "2026-03-01T10:10:00.000Z",
+      "status": "open"
+    },
+    {
+      "id": "ATH-JOB-0002",
+      "slug": "demand-planning-scientist-kuala-lumpur",
+      "title": "Demand Planning Scientist",
+      "department": "Data Science",
+      "employmentType": "full-time",
+      "workMode": "hybrid",
+      "country": "Malaysia",
+      "countryCode": "MY",
+      "location": "Kuala Lumpur",
+      "region": "apac",
+      "experienceMinYears": 4,
+      "experienceMaxYears": 10,
+      "skills": [
+        "Forecasting",
+        "Python",
+        "Causal ML",
+        "S&OP",
+        "SQL"
+      ],
+      "postedAt": "2026-03-01T10:05:00.000Z",
+      "status": "open"
+    },
+    {
+      "id": "ATH-JOB-0001",
+      "slug": "knowledge-graph-engineer-chennai",
+      "title": "Knowledge Graph Engineer",
+      "department": "Platform Engineering",
+      "employmentType": "full-time",
+      "workMode": "hybrid",
+      "country": "India",
+      "countryCode": "IN",
+      "location": "Chennai",
+      "region": "apac",
+      "experienceMinYears": 3,
+      "experienceMaxYears": 8,
+      "skills": [
+        "Knowledge Graphs",
+        "Python",
+        "Neo4j",
+        "SPARQL",
+        "Ontology"
+      ],
+      "postedAt": "2026-03-01T10:00:00.000Z",
+      "status": "open"
+    }
+  ]
+}

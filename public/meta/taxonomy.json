@@ -1,0 +1,92 @@
+{
+  "departments": [
+    "Analytics",
+    "Customer Solutions",
+    "Data Science",
+    "Platform Engineering",
+    "Product",
+    "Product Engineering"
+  ],
+  "employmentTypes": [
+    {
+      "id": "full-time",
+      "label": "Full-time"
+    },
+    {
+      "id": "part-time",
+      "label": "Part-time"
+    },
+    {
+      "id": "contract",
+      "label": "Contract"
+    },
+    {
+      "id": "internship",
+      "label": "Internship"
+    }
+  ],
+  "workModes": [
+    {
+      "id": "onsite",
+      "label": "On-site"
+    },
+    {
+      "id": "hybrid",
+      "label": "Hybrid"
+    },
+    {
+      "id": "remote",
+      "label": "Remote"
+    }
+  ],
+  "skills": [
+    "AIS",
+    "APIs",
+    "Analytics",
+    "B2B SaaS",
+    "Causal ML",
+    "Change Management",
+    "ERP",
+    "Excel",
+    "Forecasting",
+    "GIS",
+    "GPS",
+    "Geofencing",
+    "IoT",
+    "Knowledge Graphs",
+    "Neo4j",
+    "Node.js",
+    "Ontology",
+    "PdM",
+    "Postgres",
+    "Product Management",
+    "Python",
+    "RUL",
+    "React",
+    "Roadmaps",
+    "S&OP",
+    "SCOR",
+    "SPARQL",
+    "SQL",
+    "Supply Chain",
+    "Time Series",
+    "TypeScript",
+    "Workshops"
+  ],
+  "regions": [
+    {
+      "id": "apac",
+      "label": "APAC",
+      "countries": [
+        {
+          "code": "MY",
+          "name": "Malaysia"
+        },
+        {
+          "code": "IN",
+          "name": "India"
+        }
+      ]
+    }
+  ]
+}

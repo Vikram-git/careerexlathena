@@ -1,0 +1,49 @@
+{
+  "id": "ATH-JOB-0004",
+  "slug": "supply-chain-solutions-consultant-kuala-lumpur",
+  "title": "Supply Chain Solutions Consultant",
+  "department": "Customer Solutions",
+  "employmentType": "full-time",
+  "workMode": "hybrid",
+  "country": "Malaysia",
+  "countryCode": "MY",
+  "location": "Kuala Lumpur",
+  "region": "apac",
+  "experienceMinYears": 5,
+  "experienceMaxYears": 12,
+  "skills": ["SCOR", "S&OP", "ERP", "Change Management", "Workshops"],
+  "postedAt": "2026-03-01T10:15:00.000Z",
+  "status": "open",
+  "descriptionHtml": "<p>Lead discovery workshops for ExlAthena — map customer orders, BOM, routing, MES, and supplier data into the knowledge graph.</p>",
+  "responsibilities": [
+    "Run enterprise demos and discovery for manufacturing customers.",
+    "Translate SCOR/GSCF/APQC process needs into product configurations.",
+    "Guide human-in-the-loop approval thresholds by exception class."
+  ],
+  "requirements": [
+    "5+ years in supply-chain consulting or APS/IBP delivery.",
+    "Familiarity with SAP/Oracle or similar ERP landscapes.",
+    "Excellent facilitation skills across plant and HQ stakeholders."
+  ],
+  "screeningQuestions": [
+    {
+      "id": "work_auth",
+      "type": "yesno",
+      "label": "Are you authorized to work in Malaysia without sponsorship?",
+      "required": true
+    },
+    {
+      "id": "relocate",
+      "type": "yesno",
+      "label": "Are you open to regional travel for workshops?",
+      "required": false
+    },
+    {
+      "id": "notice",
+      "type": "single",
+      "label": "What is your notice period?",
+      "required": true,
+      "options": ["Immediate", "15 days", "30 days", "60 days", "90+ days"]
+    }
+  ]
+}

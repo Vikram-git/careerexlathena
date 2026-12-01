@@ -1,0 +1,461 @@
+/* ExlAthena motion + atmosphere — token colors only */
+
+.exlc-main {
+  position: relative;
+  z-index: 1;
+}
+
+.exlc-ambient {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      1200px 600px at 12% -10%,
+      rgba(251, 78, 11, 0.07),
+      transparent 60%
+    ),
+    radial-gradient(
+      900px 500px at 88% 8%,
+      rgba(237, 249, 253, 0.9),
+      transparent 55%
+    ),
+    linear-gradient(
+      180deg,
+      var(--exl-white) 0%,
+      var(--exl-neutral) 48%,
+      var(--exl-white) 100%
+    );
+}
+
+/* —— 3D job-network scene —— */
+.exlc-scene3d {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  perspective: 1200px;
+  perspective-origin: 60% 40%;
+}
+
+.exlc-scene3d-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.85;
+}
+
+.exlc-scene3d-stage {
+  position: absolute;
+  top: 18%;
+  right: 4%;
+  width: min(420px, 42vw);
+  height: min(420px, 48vh);
+  transform-style: preserve-3d;
+  transform: rotateX(18deg) rotateY(-24deg);
+  animation: exlc-scene-orbit 18s ease-in-out infinite alternate;
+}
+
+.exlc-scene3d-card {
+  position: absolute;
+  width: 150px;
+  height: 92px;
+  border: 1px solid rgba(213, 215, 217, 0.75);
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.72),
+      rgba(251, 78, 11, 0.08) 55%,
+      rgba(237, 249, 253, 0.55)
+    );
+  box-shadow:
+    0 20px 40px rgba(46, 54, 67, 0.1),
+    0 0 0 1px rgba(255, 255, 255, 0.35) inset;
+  backdrop-filter: blur(8px);
+  transform-style: preserve-3d;
+}
+
+.exlc-scene3d-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--exl-primary);
+  opacity: 0.8;
+}
+
+.exlc-scene3d-card-a {
+  top: 12%;
+  left: 8%;
+  transform: translateZ(60px) rotateY(12deg);
+  animation: exlc-card-float-a 7s ease-in-out infinite;
+}
+
+.exlc-scene3d-card-b {
+  top: 42%;
+  left: 38%;
+  transform: translateZ(120px) rotateY(-8deg);
+  animation: exlc-card-float-b 8.5s ease-in-out infinite;
+}
+
+.exlc-scene3d-card-c {
+  top: 62%;
+  left: 6%;
+  transform: translateZ(30px) rotateY(18deg);
+  animation: exlc-card-float-c 9s ease-in-out infinite;
+}
+
+.exlc-scene3d-ring {
+  position: absolute;
+  top: 20%;
+  left: 18%;
+  width: 220px;
+  height: 220px;
+  border: 1px solid rgba(251, 78, 11, 0.22);
+  border-radius: 50%;
+  transform: rotateX(72deg) translateZ(-20px);
+  box-shadow: 0 0 40px rgba(251, 78, 11, 0.08);
+  animation: exlc-ring-spin 18s linear infinite;
+}
+
+.exlc-scene3d-ring-b {
+  width: 300px;
+  height: 300px;
+  top: 8%;
+  left: 4%;
+  border-color: rgba(46, 54, 67, 0.12);
+  animation-duration: 26s;
+  animation-direction: reverse;
+}
+
+/* Light veil only — keep network animation visible */
+.exlc-scene3d::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.35) 0%,
+    transparent 40%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+@keyframes exlc-scene-orbit {
+  from {
+    transform: rotateX(16deg) rotateY(-28deg) translate3d(0, 0, 0);
+  }
+  to {
+    transform: rotateX(20deg) rotateY(-12deg) translate3d(-12px, 8px, 0);
+  }
+}
+
+@keyframes exlc-card-float-a {
+  0%,
+  100% {
+    transform: translateZ(60px) rotateY(12deg) translateY(0);
+  }
+  50% {
+    transform: translateZ(70px) rotateY(12deg) translateY(-10px);
+  }
+}
+
+@keyframes exlc-card-float-b {
+  0%,
+  100% {
+    transform: translateZ(120px) rotateY(-8deg) translateY(0);
+  }
+  50% {
+    transform: translateZ(130px) rotateY(-8deg) translateY(12px);
+  }
+}
+
+@keyframes exlc-card-float-c {
+  0%,
+  100% {
+    transform: translateZ(30px) rotateY(18deg) translateY(0);
+  }
+  50% {
+    transform: translateZ(40px) rotateY(18deg) translateY(-8px);
+  }
+}
+
+@keyframes exlc-ring-spin {
+  from {
+    transform: rotateX(72deg) translateZ(-20px) rotateZ(0deg);
+  }
+  to {
+    transform: rotateX(72deg) translateZ(-20px) rotateZ(360deg);
+  }
+}
+
+@media (max-width: 900px) {
+  .exlc-scene3d-stage {
+    opacity: 0.35;
+    right: -8%;
+    width: 280px;
+  }
+}
+
+.exlc-ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(48px);
+  opacity: 0.55;
+  will-change: transform;
+}
+
+.exlc-ambient-orb-a {
+  width: min(52vw, 520px);
+  height: min(52vw, 520px);
+  top: 8%;
+  left: -8%;
+  background: radial-gradient(
+    circle,
+    rgba(251, 78, 11, 0.22) 0%,
+    rgba(251, 78, 11, 0) 70%
+  );
+  animation: exlc-orb-drift-a 22s var(--exl-slick-ease) infinite alternate;
+}
+
+.exlc-ambient-orb-b {
+  width: min(46vw, 460px);
+  height: min(46vw, 460px);
+  top: 38%;
+  right: -10%;
+  background: radial-gradient(
+    circle,
+    rgba(46, 54, 67, 0.1) 0%,
+    rgba(46, 54, 67, 0) 70%
+  );
+  animation: exlc-orb-drift-b 28s var(--exl-slick-ease) infinite alternate;
+}
+
+.exlc-ambient-orb-c {
+  width: min(40vw, 420px);
+  height: min(40vw, 420px);
+  bottom: 6%;
+  left: 28%;
+  background: radial-gradient(
+    circle,
+    rgba(237, 249, 253, 0.95) 0%,
+    rgba(251, 78, 11, 0.08) 45%,
+    transparent 70%
+  );
+  animation: exlc-orb-drift-c 26s var(--exl-slick-ease) infinite alternate;
+}
+
+.exlc-ambient-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.35;
+  background-image:
+    linear-gradient(rgba(213, 215, 217, 0.35) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(213, 215, 217, 0.35) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at center, black 20%, transparent 75%);
+  animation: exlc-grid-shift 40s linear infinite;
+}
+
+.exlc-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  z-index: calc(var(--exl-header-z) + 2);
+  background: linear-gradient(
+    90deg,
+    var(--exl-primary) 0%,
+    var(--exl-primary-hover) 55%,
+    var(--exl-primary) 100%
+  );
+  pointer-events: none;
+  transform-origin: left center;
+  box-shadow: 0 0 12px rgba(251, 78, 11, 0.35);
+}
+
+.exlc-cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 320px;
+  height: 320px;
+  margin: -160px 0 0 -160px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 5;
+  background: radial-gradient(
+    circle,
+    rgba(251, 78, 11, 0.14) 0%,
+    rgba(251, 78, 11, 0.04) 42%,
+    transparent 70%
+  );
+  transform: translate(-9999px, -9999px);
+  will-change: transform;
+  mix-blend-mode: multiply;
+}
+
+body.exlc-page-enter main {
+  animation: exlc-page-enter 0.85s var(--exl-slick-ease) both;
+}
+
+@keyframes exlc-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes exlc-orb-drift-a {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(8%, 12%, 0) scale(1.08);
+  }
+}
+
+@keyframes exlc-orb-drift-b {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(-10%, 8%, 0) scale(1.12);
+  }
+}
+
+@keyframes exlc-orb-drift-c {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(6%, -10%, 0) scale(1.06);
+  }
+}
+
+@keyframes exlc-grid-shift {
+  from {
+    background-position: 0 0, 0 0;
+  }
+  to {
+    background-position: 64px 32px, 32px 64px;
+  }
+}
+
+.exlc-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.75s var(--exl-slick-ease),
+    transform 0.75s var(--exl-slick-ease);
+  will-change: opacity, transform;
+}
+
+.exlc-reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+.exlc-reveal-delay-1 {
+  transition-delay: 0.08s;
+}
+.exlc-reveal-delay-2 {
+  transition-delay: 0.16s;
+}
+.exlc-reveal-delay-3 {
+  transition-delay: 0.24s;
+}
+
+@keyframes exlc-live-pulse {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(251, 78, 11, 0.35);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+    box-shadow: 0 0 0 6px rgba(251, 78, 11, 0);
+  }
+}
+
+@keyframes exlc-search-sheen {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(140%);
+  }
+}
+
+@keyframes exlc-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes exlc-signal-flow {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+
+@keyframes exlc-bg-drift {
+  0% {
+    transform: scale(1.05) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.12) translate3d(-1.5%, 1%, 0);
+  }
+  100% {
+    transform: scale(1.05) translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.exlc-page-enter main {
+    animation: none !important;
+  }
+
+  .exlc-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .exlc-cursor-glow,
+  .exlc-scroll-progress,
+  .exlc-ambient-orb,
+  .exlc-ambient-grid,
+  .exlc-scene3d-stage,
+  .exlc-scene3d-card,
+  .exlc-scene3d-ring {
+    animation: none !important;
+  }
+
+  .exlc-ambient-orb {
+    opacity: 0.25;
+  }
+
+  .exlc-scene3d-stage {
+    opacity: 0.25;
+  }
+}
