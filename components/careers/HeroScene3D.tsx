@@ -120,7 +120,7 @@ export function HeroScene3D() {
       let { x, y, z } = p;
       const cosY = Math.cos(ay);
       const sinY = Math.sin(ay);
-      let xz = x * cosY - z * sinY;
+      const xz = x * cosY - z * sinY;
       z = x * sinY + z * cosY;
       x = xz;
       const cosX = Math.cos(ax);
