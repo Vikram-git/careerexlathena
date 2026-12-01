@@ -667,7 +667,12 @@ a.primaryBtn:hover,
 
 @media (max-width: 900px) {
   .page {
-    padding: 24px 20px 64px;
+    padding: 24px 16px 64px;
+  }
+
+  .title {
+    font-size: clamp(28px, 8vw, 36px);
+    line-height: 1.15;
   }
 
   .searchBar {
@@ -684,5 +689,6 @@ a.primaryBtn:hover,
 
   .mobileFiltersBtn {
     display: inline-flex;
+    min-height: 44px;
   }
 }

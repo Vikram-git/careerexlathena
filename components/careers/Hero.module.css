@@ -349,20 +349,44 @@
 
 @media (max-width: 768px) {
   .hero {
-    min-height: 560px;
+    min-height: min(100svh, 720px);
+    align-items: flex-start;
   }
 
   .inner {
-    padding: 52px 20px;
+    padding: 40px 20px 88px;
+  }
+
+  .headingRow {
+    gap: 10px;
+  }
+
+  .caret {
+    margin-top: 12px;
+    border-top-width: 8px;
+    border-bottom-width: 8px;
+    border-left-width: 12px;
   }
 
   .heading {
-    font-size: 40px;
-    line-height: 48px;
+    font-size: clamp(32px, 9vw, 40px);
+    line-height: 1.15;
+    max-width: none;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+  }
+
+  .tagline {
+    font-size: 17px;
+    line-height: 26px;
     max-width: none;
   }
 
   .explore {
     max-width: none;
+    width: 100%;
+  }
+
+  .scrollCue {
+    margin-bottom: 8px;
   }
 }

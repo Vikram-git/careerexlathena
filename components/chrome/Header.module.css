@@ -41,8 +41,17 @@
 
 .logo {
   display: block;
-  height: 36px;
+  height: 32px;
   width: auto;
+  max-width: min(160px, 42vw);
+  object-fit: contain;
+}
+
+@media (min-width: 480px) {
+  .logo {
+    height: 36px;
+    max-width: 220px;
+  }
 }
 
 .nav {
@@ -77,10 +86,163 @@
 }
 
 .utils {
-  display: flex;
+  display: none;
   align-items: center;
   gap: 16px;
   margin-left: auto;
+}
+
+@media (min-width: 768px) {
+  .utils {
+    display: flex;
+  }
+}
+
+.menuBtn {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--exl-soft);
+  background: var(--exl-white);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+@media (min-width: 768px) {
+  .menuBtn {
+    display: none;
+  }
+}
+
+.menuIcon,
+.menuIconOpen {
+  position: relative;
+  width: 18px;
+  height: 2px;
+  background: var(--exl-ink);
+  transition: background 0.2s ease;
+}
+
+.menuIcon::before,
+.menuIcon::after,
+.menuIconOpen::before,
+.menuIconOpen::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 18px;
+  height: 2px;
+  background: var(--exl-ink);
+  transition: transform 0.2s ease, top 0.2s ease;
+}
+
+.menuIcon::before {
+  top: -6px;
+}
+
+.menuIcon::after {
+  top: 6px;
+}
+
+.menuIconOpen {
+  background: transparent;
+}
+
+.menuIconOpen::before {
+  top: 0;
+  transform: rotate(45deg);
+}
+
+.menuIconOpen::after {
+  top: 0;
+  transform: rotate(-45deg);
+}
+
+.drawer {
+  position: absolute;
+  top: var(--exl-header-height);
+  left: 0;
+  right: 0;
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.98);
+  border-bottom: 1px solid var(--exl-soft);
+  box-shadow: 0 16px 32px rgba(46, 54, 67, 0.12);
+  transform: translateY(-8px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.drawerOpen {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.drawerNav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px var(--exl-container-pad) 20px;
+}
+
+.drawerLink {
+  display: block;
+  padding: 12px 4px;
+  font-family: var(--exl-font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--exl-ink);
+  border-bottom: 1px solid rgba(213, 215, 217, 0.55);
+}
+
+.drawerLink:hover {
+  color: var(--exl-primary);
+}
+
+.drawerCta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 12px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--exl-primary);
+  border-radius: 999px;
+  color: var(--exl-primary);
+  font-family: var(--exl-font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: transparent;
+}
+
+.drawerCta:hover {
+  color: var(--exl-white);
+  background: var(--exl-primary);
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  top: var(--exl-header-height);
+  z-index: 1;
+  border: 0;
+  background: rgba(46, 54, 67, 0.35);
+  cursor: pointer;
+}
+
+@media (min-width: 768px) {
+  .drawer,
+  .backdrop {
+    display: none;
+  }
 }
 
 .utilLink {

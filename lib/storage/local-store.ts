@@ -9,12 +9,20 @@ import type {
   PutResult,
 } from "./types";
 
+function defaultLocalRoot() {
+  // Vercel serverless FS is read-only except /tmp (ephemeral — demo only).
+  if (process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME) {
+    return path.join("/tmp", "exlathena-careers");
+  }
+  return path.join(process.cwd(), ".data", "careers");
+}
+
 /**
  * Filesystem stand-in for S3 — mirrors key layout under .data/careers/{public|private}/
  * Used when CAREERS_STORAGE_MODE=local (default for dev/tests).
  */
 export class LocalObjectStore implements ObjectStore {
-  constructor(private readonly root = path.join(process.cwd(), ".data", "careers")) {}
+  constructor(private readonly root = defaultLocalRoot()) {}
 
   private privatePath(key: string) {
     return path.join(this.root, "private", key);

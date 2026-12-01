@@ -45,8 +45,8 @@
   }
 
   .heading {
-    font-size: 32px;
-    line-height: 40px;
+    font-size: clamp(28px, 8vw, 36px);
+    line-height: 1.15;
   }
 
   .section,

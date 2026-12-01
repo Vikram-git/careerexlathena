@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import type { MouseEvent } from "react";
+import { useEffect, useId, useState, type MouseEvent } from "react";
 import styles from "./Header.module.css";
 
 const PRIMARY_NAV = [
@@ -13,9 +13,25 @@ const PRIMARY_NAV = [
 ] as const;
 
 export function Header() {
+  const [open, setOpen] = useState(false);
+  const menuId = useId();
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
   const goCareersJobs = (e: MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
-    // Careers nav should show available jobs
+    setOpen(false);
     if (window.location.pathname === "/careers") {
       window.history.replaceState(null, "", "/careers#opportunities");
       document
@@ -25,6 +41,8 @@ export function Header() {
     }
     window.location.assign("/careers#opportunities");
   };
+
+  const close = () => setOpen(false);
 
   return (
     <>
@@ -69,8 +87,67 @@ export function Header() {
                 Get in touch
               </a>
             </div>
+
+            <button
+              type="button"
+              className={styles.menuBtn}
+              aria-expanded={open}
+              aria-controls={menuId}
+              aria-label={open ? "Close menu" : "Open menu"}
+              onClick={() => setOpen((v) => !v)}
+            >
+              <span className={open ? styles.menuIconOpen : styles.menuIcon} />
+            </button>
           </div>
         </div>
+
+        <div
+          id={menuId}
+          className={open ? `${styles.drawer} ${styles.drawerOpen}` : styles.drawer}
+          hidden={!open}
+        >
+          <nav className={styles.drawerNav} aria-label="Mobile">
+            <Link
+              href="/careers#opportunities"
+              className={styles.drawerLink}
+              onClick={goCareersJobs}
+            >
+              Careers
+            </Link>
+            <a
+              href="https://www.exlathena.com/"
+              className={styles.drawerLink}
+              onClick={close}
+            >
+              Live ops
+            </a>
+            {PRIMARY_NAV.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className={styles.drawerLink}
+                onClick={close}
+              >
+                {item.label}
+              </a>
+            ))}
+            <a
+              href="mailto:info@exlathena.com"
+              className={styles.drawerCta}
+              onClick={close}
+            >
+              Get in touch
+            </a>
+          </nav>
+        </div>
+        {open ? (
+          <button
+            type="button"
+            className={styles.backdrop}
+            aria-label="Close menu"
+            onClick={close}
+          />
+        ) : null}
       </header>
       <div className={styles.spacer} aria-hidden="true" />
     </>

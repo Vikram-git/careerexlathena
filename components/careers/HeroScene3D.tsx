@@ -236,11 +236,12 @@ export function HeroScene3D() {
       t += reduce ? 0 : 0.012;
       ctx.clearRect(0, 0, w, h);
 
-      const ox = w * (w < 760 ? 0.5 : 0.62);
-      const oy = h * 0.46;
+      const mobile = w < 760;
+      const ox = w * (mobile ? 0.72 : 0.62);
+      const oy = h * (mobile ? 0.58 : 0.46);
       const ax = 0.45 + Math.sin(t * 0.3) * 0.1;
       const ay = t * 0.4;
-      const scale = Math.min(w, h) * (w < 760 ? 0.28 : 0.34);
+      const scale = Math.min(w, h) * (mobile ? 0.22 : 0.34);
 
       const bg = ctx.createRadialGradient(ox, oy, 20, ox, oy, Math.max(w, h) * 0.75);
       bg.addColorStop(0, "rgba(251, 78, 11, 0.1)");
@@ -377,24 +378,29 @@ export function HeroScene3D() {
         ctx.fill();
       });
 
-      // Field labels on orbits — depth-sorted so nearer chips draw on top
-      const fieldProjs = orbitFields.map((f) => {
-        const ang = f.phase + t * f.speed;
-        const raw = {
-          x: Math.cos(ang) * f.radius,
-          y: Math.sin(ang * 0.85 + f.tilt) * 0.42,
-          z: Math.sin(ang) * f.radius,
-        };
-        const p = project(rot(raw, ax * 0.85, -ay * 0.5, f.az), scale, ox, oy);
-        return { f, p };
-      });
-      fieldProjs
-        .sort((a, b) => a.p.z - b.p.z)
-        .forEach(({ f, p }) => {
-          // Only hide chips deep behind the globe
-          if (p.z < -0.85) return;
-          drawFieldChip(f, p, scale);
+      // Field labels — fewer / quieter on narrow screens so hero copy stays readable
+      if (!mobile || w >= 520) {
+        const visibleFields = mobile
+          ? orbitFields.filter((_, i) => i % 4 === 0)
+          : orbitFields;
+        const fieldProjs = visibleFields.map((f) => {
+          const ang = f.phase + t * f.speed;
+          const raw = {
+            x: Math.cos(ang) * f.radius,
+            y: Math.sin(ang * 0.85 + f.tilt) * 0.42,
+            z: Math.sin(ang) * f.radius,
+          };
+          const p = project(rot(raw, ax * 0.85, -ay * 0.5, f.az), scale, ox, oy);
+          return { f, p };
         });
+        fieldProjs
+          .sort((a, b) => a.p.z - b.p.z)
+          .forEach(({ f, p }) => {
+            if (p.z < -0.85) return;
+            if (mobile && p.x < w * 0.42) return;
+            drawFieldChip(f, p, scale);
+          });
+      }
 
       if (!reduce) raf = requestAnimationFrame(draw);
     };
