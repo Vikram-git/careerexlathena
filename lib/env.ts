@@ -11,7 +11,7 @@ const envSchema = z.object({
     .enum(["true", "false"])
     .default("false")
     .transform((v) => v === "true"),
-  CAREERS_STORAGE_MODE: z.enum(["local", "s3"]).default("local"),
+  CAREERS_STORAGE_MODE: z.enum(["local", "s3", "blob"]).default("local"),
   NODE_ENV: z
     .enum(["development", "test", "production"])
     .default("development"),
