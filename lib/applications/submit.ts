@@ -10,6 +10,7 @@ import { sniffDocument } from "@/lib/security/magic";
 import { mintTrackingToken } from "@/lib/security/tokens";
 import {
   applicationFileKey,
+  applicationIdIndexKey,
   applicationJsonKey,
   applicationPrefix,
   auditKey,
@@ -51,7 +52,8 @@ async function materializeInlineUpload(
 ): Promise<Buffer | null> {
   if (!inline?.base64) return null;
   const mode = process.env.CAREERS_STORAGE_MODE ?? "local";
-  if (mode !== "local") return null;
+  // Inline bytes are a fallback for ephemeral/local hosts and blob cold starts.
+  if (mode === "s3") return null;
   if (typeof inline.size === "number" && inline.size > MAX_UPLOAD_BYTES) {
     throw new ApplicationValidationError(`Upload too large: ${meta.fileName}`);
   }
@@ -193,6 +195,8 @@ export async function submitApplication(raw: unknown): Promise<{
     applicationId,
     jobId: payload.jobId,
     jobSlug: payload.jobSlug,
+    jobTitle:
+      typeof rawObj.jobTitle === "string" ? rawObj.jobTitle : undefined,
     createdAt: now.toISOString(),
     tokenHash,
     aiScreeningOptOut: payload.preferences.aiScreeningOptOut,
@@ -237,6 +241,12 @@ export async function submitApplication(raw: unknown): Promise<{
       updatedAt: now.toISOString(),
       history: [{ status: "submitted", at: now.toISOString() }],
     }),
+    "application/json",
+  );
+
+  await store.putPrivate(
+    applicationIdIndexKey(applicationId),
+    JSON.stringify({ prefix, jobId: payload.jobId, createdAt: now.toISOString() }),
     "application/json",
   );
 
@@ -290,15 +300,32 @@ export async function findApplicationById(applicationId: string): Promise<{
   statusEtag?: string;
 } | null> {
   const store = getObjectStore();
-  const keys = await store.listPrivatePrefix("applications/");
-  const match = keys.find(
-    (k) =>
-      k.includes(`/${applicationId}/application.json`) ||
-      k.endsWith(`${applicationId}/application.json`),
-  );
-  if (!match) return null;
-  const prefix = match.replace(/application\.json$/, "");
-  const appObj = await store.getPrivate(match);
+
+  let prefix: string | null = null;
+  const indexObj = await store.getPrivate(applicationIdIndexKey(applicationId));
+  if (indexObj) {
+    try {
+      const idx = JSON.parse(indexObj.body.toString("utf8")) as {
+        prefix?: string;
+      };
+      if (idx.prefix) prefix = idx.prefix;
+    } catch {
+      /* fall through to scan */
+    }
+  }
+
+  if (!prefix) {
+    const keys = await store.listPrivatePrefix("applications/");
+    const match = keys.find(
+      (k) =>
+        k.includes(`/${applicationId}/application.json`) ||
+        k.endsWith(`${applicationId}/application.json`),
+    );
+    if (!match) return null;
+    prefix = match.replace(/application\.json$/, "");
+  }
+
+  const appObj = await store.getPrivate(applicationJsonKey(prefix));
   const statusObj = await store.getPrivate(statusJsonKey(prefix));
   if (!appObj || !statusObj) return null;
   return {

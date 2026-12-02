@@ -121,6 +121,24 @@
   border: 1px solid var(--exl-soft);
   padding: 24px;
   background: var(--exl-white);
+  animation: exlcPanelIn 0.28s ease-out;
+}
+
+@keyframes exlcPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    animation: none;
+  }
 }
 
 .panelTitle {
@@ -394,6 +412,54 @@
   font-size: 20px;
   font-weight: 500;
   color: var(--exl-primary);
+}
+
+.pipeline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+}
+
+.pipelineStep,
+.pipelineDone,
+.pipelineActive {
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: capitalize;
+  border: 1px solid var(--exl-soft);
+  background: var(--exl-neutral);
+  color: var(--exl-tab);
+}
+
+.pipelineDone {
+  border-color: rgba(251, 78, 11, 0.35);
+  color: var(--exl-ink);
+  background: rgba(251, 78, 11, 0.06);
+}
+
+.pipelineActive {
+  border-color: var(--exl-primary);
+  color: var(--exl-primary);
+  background: rgba(251, 78, 11, 0.1);
+}
+
+.timeline {
+  margin: 0;
+  padding-left: 20px;
+  line-height: 1.7;
+}
+
+a.btnPrimary,
+a.btnGhost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
 }
 
 @media (max-width: 768px) {

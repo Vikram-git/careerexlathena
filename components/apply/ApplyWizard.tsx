@@ -217,6 +217,7 @@ export function ApplyWizard({
   function goBack() {
     setErrors({});
     patch((d) => ({ ...d, step: Math.max(1, d.step - 1) }));
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   async function submit() {
@@ -281,6 +282,7 @@ export function ApplyWizard({
         headers: { "Content-Type": "application/json", ...csrf },
         body: JSON.stringify({
           ...parsed.data,
+          jobTitle: job.title,
           website: "", // honeypot always empty in payload
           turnstileToken: turnstileToken || undefined,
           inlineUploads:
@@ -389,20 +391,22 @@ export function ApplyWizard({
       <p className={styles.jobMeta}>
         {job.department} · {job.location}, {job.country}
       </p>
-      <div className={styles.demoBar}>
-        <button
-          type="button"
-          className={styles.btnGhost}
-          onClick={() => void fillDemoData()}
-          disabled={fillingDemo || submitting}
-        >
-          {fillingDemo ? "Filling demo…" : "Fill demo data"}
-        </button>
-        <span className={styles.demoHint}>
-          Auto-fills resume, experience, education, skills, questions,
-          documents, and preferences
-        </span>
-      </div>
+      {process.env.NODE_ENV !== "production" ? (
+        <div className={styles.demoBar}>
+          <button
+            type="button"
+            className={styles.btnGhost}
+            onClick={() => void fillDemoData()}
+            disabled={fillingDemo || submitting}
+          >
+            {fillingDemo ? "Filling demo…" : "Fill demo data"}
+          </button>
+          <span className={styles.demoHint}>
+            Auto-fills resume, experience, education, skills, questions,
+            documents, and preferences
+          </span>
+        </div>
+      ) : null}
 
       <Stepper
         step={step}
@@ -412,7 +416,7 @@ export function ApplyWizard({
         }}
       />
 
-      <div className={styles.panel} ref={panelRef}>
+      <div className={styles.panel} ref={panelRef} key={step}>
         <h2 className={styles.panelTitle}>
           {APPLY_STEPS[step - 1]?.label}
         </h2>

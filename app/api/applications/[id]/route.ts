@@ -30,6 +30,7 @@ export async function GET(req: Request, ctx: Ctx) {
     applicationId: id,
     jobId: found.application.jobId,
     jobSlug: found.application.jobSlug,
+    jobTitle: found.application.jobTitle,
     status: found.status,
     candidate: {
       firstName: candidate?.firstName,

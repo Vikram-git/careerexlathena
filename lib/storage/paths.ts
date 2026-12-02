@@ -28,6 +28,10 @@ export function dedupeKey(jobId: string, emailHash: string): string {
   return `dedupe/${jobId}/${emailHash}.json`;
 }
 
+export function applicationIdIndexKey(applicationId: string): string {
+  return `applications/by-id/${applicationId}.json`;
+}
+
 export function auditKey(eventId: string, when = new Date()): string {
   const date = when.toISOString().slice(0, 10);
   return `audit/${date}/${eventId}.json`;

@@ -22,12 +22,19 @@ export async function POST(
     return NextResponse.json({ error: "Invalid body" }, { status: 400 });
   }
 
-  const mode = process.env.CAREERS_STORAGE_MODE ?? "local";
+  const mode =
+    process.env.CAREERS_STORAGE_MODE ??
+    (process.env.BLOB_READ_WRITE_TOKEN &&
+    (process.env.VERCEL === "1" || process.env.VERCEL_ENV)
+      ? "blob"
+      : "local");
   const expected = process.env.STATUS_UPDATE_SECRET;
   if (mode !== "local") {
     if (!expected || parsed.data.secret !== expected) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
+  } else if (expected && parsed.data.secret && parsed.data.secret !== expected) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
   const result = await updateApplicationStatus({

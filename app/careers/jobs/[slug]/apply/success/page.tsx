@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useParams, useSearchParams } from "next/navigation";
-import { Suspense, useCallback, useState } from "react";
+import { Suspense, useCallback, useMemo, useState } from "react";
 import styles from "@/components/apply/apply.module.css";
 import {
   checkPushCapability,
@@ -18,10 +18,18 @@ function SuccessInner() {
   const [showPushExplainer, setShowPushExplainer] = useState(false);
   const [pushStatus, setPushStatus] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const trackerHref = useMemo(() => {
+    if (!id || !token) return "/careers";
+    return `/careers/application/${encodeURIComponent(id)}?token=${encodeURIComponent(token)}`;
+  }, [id, token]);
 
   const requestPush = useCallback(async () => {
     if (!id) {
-      setPushStatus("Missing application id — open this page from your confirmation link.");
+      setPushStatus(
+        "Missing application id — open this page from your confirmation link.",
+      );
       return;
     }
     const capability = checkPushCapability();
@@ -45,25 +53,49 @@ function SuccessInner() {
     }
   }, [id]);
 
+  async function copyTracker() {
+    try {
+      const url = `${window.location.origin}${trackerHref}`;
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  }
+
   return (
     <div className={styles.shell}>
       <div className={styles.successBox}>
+        <p className={styles.jobMeta}>You’re all set</p>
         <h1 className={styles.title}>Application submitted</h1>
         <p>Thank you for applying to ExlAthena.</p>
         <p>
           Application ID:{" "}
           <span className={styles.successId}>{id || "—"}</span>
         </p>
+
+        <div className={styles.actions} style={{ marginTop: 20 }}>
+          <Link href={trackerHref} className={styles.btnPrimary}>
+            Open application tracker
+          </Link>
+          <button
+            type="button"
+            className={styles.btnGhost}
+            onClick={() => void copyTracker()}
+            disabled={!id || !token}
+          >
+            {copied ? "Link copied" : "Copy tracker link"}
+          </button>
+        </div>
+
         <h2 className={styles.panelTitle}>What happens next</h2>
         <ol style={{ lineHeight: 1.7, paddingLeft: 20 }}>
-          <li>You’ll receive an email confirmation shortly.</li>
+          <li>Save your tracker link — it is your secure status access.</li>
           <li>Our recruiting team reviews your full profile.</li>
           <li>
-            Status updates will appear on your{" "}
-            <Link
-              href={`/careers/application/${encodeURIComponent(id)}?token=${encodeURIComponent(token)}`}
-              style={{ color: "var(--exl-primary)" }}
-            >
+            Check progress anytime on your{" "}
+            <Link href={trackerHref} style={{ color: "var(--exl-primary)" }}>
               application tracker
             </Link>
             .
@@ -82,9 +114,8 @@ function SuccessInner() {
         ) : (
           <div style={{ marginTop: 16 }}>
             <p className={styles.hint}>
-              Enable notifications to hear about status changes for this
-              application. We only ask after you opt in here — never on page
-              load.
+              Enable notifications for status changes on this application. We
+              only ask after you opt in — never on page load.
             </p>
             <button
               type="button"
@@ -110,7 +141,10 @@ function SuccessInner() {
             Back to job
           </Link>
           {" · "}
-          <Link href="/careers#opportunities" style={{ color: "var(--exl-primary)" }}>
+          <Link
+            href="/careers#opportunities"
+            style={{ color: "var(--exl-primary)" }}
+          >
             Browse more jobs
           </Link>
         </p>

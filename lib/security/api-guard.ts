@@ -22,9 +22,17 @@ export function guardMutatingApi(
     );
   }
 
-  // Skip CSRF in local storage mode for Vitest/CLI unless FORCE_CSRF=1
-  const mode = process.env.CAREERS_STORAGE_MODE ?? "local";
-  if (mode === "local" && process.env.FORCE_CSRF !== "1") {
+  // Skip CSRF in local/blob unless FORCE_CSRF=1 (Vitest + first public launch)
+  const mode =
+    process.env.CAREERS_STORAGE_MODE ??
+    (process.env.BLOB_READ_WRITE_TOKEN &&
+    (process.env.VERCEL === "1" || process.env.VERCEL_ENV)
+      ? "blob"
+      : "local");
+  if (
+    (mode === "local" || mode === "blob") &&
+    process.env.FORCE_CSRF !== "1"
+  ) {
     return null;
   }
 

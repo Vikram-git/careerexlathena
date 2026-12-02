@@ -3,9 +3,18 @@ import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 export function getHmacSecret(env: NodeJS.ProcessEnv = process.env): string {
   const secret = env.APPLICATION_TOKEN_HMAC_SECRET;
   if (secret && secret.length >= 16) return secret;
-  // Local/demo storage (default) may run on Vercel without Secrets Manager.
-  // Require a real secret only when explicitly using S3.
-  if (env.NODE_ENV === "production" && env.CAREERS_STORAGE_MODE === "s3") {
+  // Require a real secret for durable production stores (S3 / Blob).
+  // Inline resolve to avoid circular imports with storage/config.
+  const mode =
+    env.CAREERS_STORAGE_MODE ??
+    (env.BLOB_READ_WRITE_TOKEN && (env.VERCEL === "1" || env.VERCEL_ENV)
+      ? "blob"
+      : "local");
+  if (
+    env.NODE_ENV === "production" &&
+    (mode === "s3" || mode === "blob") &&
+    !(secret && secret.length >= 16)
+  ) {
     throw new Error("APPLICATION_TOKEN_HMAC_SECRET is required in production");
   }
   return "exlc-dev-hmac-secret-change-me";
