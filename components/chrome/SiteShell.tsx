@@ -28,7 +28,8 @@ export function SiteShell({ children }: SiteShellProps) {
       <main id="exlc-main" className="exlc-main">
         {children}
       </main>
-      {!embedded ? <Footer /> : null}
+      {/* Always show company footer on careers — fills end-of-page on mobile */}
+      <Footer />
     </div>
   );
 }

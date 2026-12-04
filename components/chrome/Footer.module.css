@@ -1,9 +1,11 @@
 .footer {
-  margin-top: 64px;
-  padding: 48px 0 32px;
-  background: var(--exl-white);
-  color: var(--exl-slate);
-  border-top: 1px solid var(--exl-soft);
+  position: relative;
+  z-index: 2;
+  margin-top: 0;
+  padding: 48px 0 40px;
+  background: var(--exl-slate);
+  color: rgba(255, 255, 255, 0.92);
+  border-top: 0;
 }
 
 .inner {
@@ -11,35 +13,109 @@
   margin: 0 auto;
   padding: 0 var(--exl-container-pad);
   display: grid;
-  gap: 24px;
+  gap: 28px;
 }
 
-.brandRow {
-  display: flex;
-  align-items: center;
-  gap: 16px;
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.brandBlock {
+  display: grid;
+  gap: 14px;
 }
 
 .logo {
   height: 32px;
   width: auto;
+  max-width: 200px;
+  object-fit: contain;
+  /* Keep mark readable on dark slate */
+  background: rgba(255, 255, 255, 0.96);
+  padding: 8px 10px;
+}
+
+.tagline {
+  margin: 0;
+  max-width: 42ch;
+  font-family: var(--exl-font-sans);
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 22px;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.contact {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.contact a {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.contact a:hover {
+  color: var(--exl-primary);
+}
+
+.hubsLabel {
+  margin: 0 0 12px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.hubList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+
+.hub {
+  display: grid;
+  gap: 2px;
+}
+
+.hub strong {
+  font-size: 15px;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.hub span {
+  font-size: 13px;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.65);
 }
 
 .links {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 24px;
+  gap: 10px 18px;
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: 16px 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .link {
   font-family: var(--exl-font-sans);
-  font-size: 14px;
-  font-weight: 300;
-  line-height: 20px;
-  color: var(--exl-slate);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.88);
 }
 
 .link:hover {
@@ -47,24 +123,45 @@
 }
 
 .legal {
+  margin: 0;
   font-size: 12px;
   line-height: 18px;
-  color: var(--exl-tab);
+  color: rgba(255, 255, 255, 0.5);
 }
 
 @media (max-width: 768px) {
   .footer {
-    margin-top: 40px;
-    padding: 32px 0 calc(24px + env(safe-area-inset-bottom, 0px));
+    padding: 36px 0 calc(28px + env(safe-area-inset-bottom, 0px));
   }
 
   .inner {
     padding: 0 16px;
-    gap: 18px;
+    gap: 22px;
+  }
+
+  .top {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .logo {
+    height: 28px;
+    max-width: 170px;
+  }
+
+  .tagline {
+    font-size: 14px;
+    line-height: 21px;
+    max-width: none;
+  }
+
+  .hubList {
+    gap: 10px;
   }
 
   .links {
-    gap: 10px 16px;
+    gap: 12px 16px;
+    padding-top: 14px;
   }
 
   .link {

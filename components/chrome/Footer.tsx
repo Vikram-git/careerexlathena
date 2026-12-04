@@ -1,16 +1,26 @@
 import Image from "next/image";
+import Link from "next/link";
 import careers from "@/content/careers.json";
 import styles from "./Footer.module.css";
 
+const HUBS = [
+  { city: "Kuala Lumpur", country: "Malaysia", note: "APAC hub" },
+  { city: "Chennai", country: "India", note: "Engineering" },
+  { city: "Mumbai", country: "India", note: "Solutions" },
+] as const;
+
 const FOOTER_LINKS = [
+  { href: "/careers#opportunities", label: "Open roles" },
+  { href: "/careers/alerts", label: "Job alerts" },
+  { href: "https://www.exlathena.com/", label: "Product", external: true },
   {
     href: careers.meta.privacyNoticeUrl,
-    label: "Privacy Notice",
+    label: "Privacy",
     external: true,
   },
   {
     href: careers.meta.cookiePolicyUrl,
-    label: "Cookie Policy",
+    label: "Cookies",
     external: true,
   },
   {
@@ -18,41 +28,74 @@ const FOOTER_LINKS = [
     label: "Accessibility",
     external: true,
   },
-  { href: "/careers/alerts", label: "Job alerts", external: false },
 ] as const;
 
 export function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className={styles.footer}>
+    <footer className={styles.footer} id="company">
       <div className={styles.inner}>
-        <div className={styles.brandRow}>
-          <Image
-            src="/brand/exlathena-logo.png"
-            alt="ExlAthena"
-            width={250}
-            height={37}
-            className={styles.logo}
-          />
+        <div className={styles.top}>
+          <div className={styles.brandBlock}>
+            <Image
+              src="/brand/exlathena-logo.png"
+              alt="ExlAthena"
+              width={250}
+              height={37}
+              className={styles.logo}
+            />
+            <p className={styles.tagline}>
+              AI decision engine for manufacturing &amp; supply chain — demand,
+              production, inventory, and live tracking on one knowledge graph.
+            </p>
+            <p className={styles.contact}>
+              <a href="mailto:info@exlathena.com">info@exlathena.com</a>
+              <span aria-hidden="true"> · </span>
+              <a href="https://www.exlathena.com/" rel="noopener noreferrer">
+                exlathena.com
+              </a>
+            </p>
+          </div>
+
+          <div className={styles.hubs}>
+            <p className={styles.hubsLabel}>Our hubs</p>
+            <ul className={styles.hubList}>
+              {HUBS.map((hub) => (
+                <li key={hub.city} className={styles.hub}>
+                  <strong>{hub.city}</strong>
+                  <span>
+                    {hub.country} — {hub.note}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
+
         <ul className={styles.links}>
           {FOOTER_LINKS.map((item) => (
             <li key={item.label}>
-              <a
-                href={item.href}
-                className={styles.link}
-                {...(item.external
-                  ? { target: "_blank", rel: "noopener noreferrer" }
-                  : {})}
-              >
-                {item.label}
-              </a>
+              {"external" in item && item.external ? (
+                <a
+                  href={item.href}
+                  className={styles.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {item.label}
+                </a>
+              ) : (
+                <Link href={item.href} className={styles.link}>
+                  {item.label}
+                </Link>
+              )}
             </li>
           ))}
         </ul>
+
         <p className={styles.legal}>
-          © {year} ExlAthena. Kuala Lumpur · Chennai · Mumbai. Equal opportunity
-          employer.
+          © {year} ExlAthena. Equal opportunity employer. Hiring across Kuala
+          Lumpur, Chennai, and Mumbai.
         </p>
       </div>
     </footer>
