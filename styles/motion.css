@@ -430,6 +430,23 @@ body.exlc-page-enter main {
   }
 }
 
+@media (max-width: 899px) {
+  .exlc-ambient-orb,
+  .exlc-ambient-grid,
+  .exlc-scene3d {
+    display: none !important;
+  }
+
+  .exlc-ambient {
+    background: linear-gradient(
+      180deg,
+      var(--exl-white) 0%,
+      var(--exl-neutral) 55%,
+      var(--exl-white) 100%
+    );
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   body.exlc-page-enter main {
     animation: none !important;

@@ -1,46 +1,41 @@
 .section {
   position: relative;
-  min-height: 320px;
-  display: flex;
-  align-items: flex-end;
   overflow: hidden;
   background: var(--exl-slate);
 }
 
-.picture {
-  position: absolute;
-  inset: 0;
+.inner {
+  max-width: var(--exl-container-max);
+  margin: 0 auto;
+  padding: 48px var(--exl-container-pad);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
 }
 
-.img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.overlay {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  padding: 40px var(--exl-container-pad);
-  background: linear-gradient(
-    0deg,
-    rgba(0, 0, 0, 0.55) 0%,
-    rgba(0, 0, 0, 0) 100%
-  );
+.copy {
+  margin: 0;
+  max-width: 36ch;
+  font-family: var(--exl-font-sans);
+  font-size: 20px;
+  font-weight: 300;
+  line-height: 28px;
+  color: var(--exl-white);
 }
 
 .cta {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   min-height: 44px;
   padding: 10px 22px;
-  border: 1px solid var(--exl-white);
+  border: 1px solid rgba(255, 255, 255, 0.85);
   border-radius: 999px;
   color: var(--exl-white);
   font-family: var(--exl-font-sans);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 500;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -50,10 +45,24 @@
 .cta:hover {
   background: var(--exl-white);
   color: var(--exl-ink);
+  border-color: var(--exl-white);
 }
 
 @media (max-width: 768px) {
-  .overlay {
-    padding: 28px 20px;
+  .inner {
+    padding: 28px 16px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .copy {
+    font-size: 17px;
+    line-height: 24px;
+    max-width: none;
+  }
+
+  .cta {
+    width: 100%;
   }
 }

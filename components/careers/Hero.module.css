@@ -349,16 +349,22 @@
 
 @media (max-width: 768px) {
   .hero {
-    min-height: min(88svh, 640px);
+    /* Content-sized — no empty void under the CTA */
+    min-height: 0;
     align-items: flex-start;
+    background: rgba(255, 255, 255, 0.92);
+  }
+
+  .field {
+    display: none;
   }
 
   .inner {
-    padding: 28px 16px 56px;
+    padding: 20px 16px 28px;
   }
 
   .live {
-    margin-bottom: 14px;
+    margin-bottom: 12px;
     font-size: 10px;
     letter-spacing: 0.06em;
   }
@@ -375,29 +381,29 @@
   }
 
   .heading {
-    font-size: clamp(30px, 8.5vw, 38px);
+    font-size: clamp(28px, 8vw, 36px);
     line-height: 1.12;
     max-width: none;
-    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+    text-shadow: none;
   }
 
   .tagline {
-    margin-top: 14px;
-    font-size: 16px;
-    line-height: 24px;
+    margin-top: 12px;
+    font-size: 15px;
+    line-height: 22px;
     max-width: none;
   }
 
   .explore {
-    margin-top: 22px;
+    margin-top: 18px;
     max-width: none;
     width: 100%;
-    padding: 14px;
+    padding: 12px;
     gap: 8px;
   }
 
   .scrollCue {
-    margin-top: 20px;
+    margin-top: 16px;
     margin-bottom: 0;
     font-size: 12px;
   }

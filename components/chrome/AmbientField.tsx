@@ -1,16 +1,26 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { HeroScene3D } from "@/components/careers/HeroScene3D";
 import { PortalScene3D } from "./PortalScene3D";
 
-/** Brand atmosphere + full-viewport 3D scene behind page content. */
+/** Brand atmosphere + optional desktop 3D scene behind page content. */
 export function AmbientField() {
   const pathname = usePathname();
   const onCareers =
     pathname === "/careers" ||
     pathname === "/careers/" ||
     pathname.startsWith("/careers/");
+  const [showScene, setShowScene] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 900px)");
+    const sync = () => setShowScene(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
 
   return (
     <>
@@ -20,7 +30,7 @@ export function AmbientField() {
         <span className="exlc-ambient-orb exlc-ambient-orb-c" />
         <span className="exlc-ambient-grid" />
       </div>
-      {onCareers ? <HeroScene3D /> : <PortalScene3D />}
+      {showScene ? (onCareers ? <HeroScene3D /> : <PortalScene3D />) : null}
     </>
   );
 }
