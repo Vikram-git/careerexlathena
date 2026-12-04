@@ -349,44 +349,56 @@
 
 @media (max-width: 768px) {
   .hero {
-    min-height: min(100svh, 720px);
+    min-height: min(88svh, 640px);
     align-items: flex-start;
   }
 
   .inner {
-    padding: 32px 16px 72px;
+    padding: 28px 16px 56px;
+  }
+
+  .live {
+    margin-bottom: 14px;
+    font-size: 10px;
+    letter-spacing: 0.06em;
   }
 
   .headingRow {
-    gap: 10px;
+    gap: 8px;
   }
 
   .caret {
-    margin-top: 12px;
-    border-top-width: 8px;
-    border-bottom-width: 8px;
-    border-left-width: 12px;
+    margin-top: 10px;
+    border-top-width: 7px;
+    border-bottom-width: 7px;
+    border-left-width: 11px;
   }
 
   .heading {
-    font-size: clamp(32px, 9vw, 40px);
-    line-height: 1.15;
+    font-size: clamp(30px, 8.5vw, 38px);
+    line-height: 1.12;
     max-width: none;
     text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
   }
 
   .tagline {
-    font-size: 17px;
-    line-height: 26px;
+    margin-top: 14px;
+    font-size: 16px;
+    line-height: 24px;
     max-width: none;
   }
 
   .explore {
+    margin-top: 22px;
     max-width: none;
     width: 100%;
+    padding: 14px;
+    gap: 8px;
   }
 
   .scrollCue {
-    margin-bottom: 8px;
+    margin-top: 20px;
+    margin-bottom: 0;
+    font-size: 12px;
   }
 }

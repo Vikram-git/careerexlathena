@@ -60,6 +60,46 @@
   font-weight: 300;
 }
 
+.subShort {
+  display: none;
+}
+
+.subFull {
+  display: inline;
+}
+
+.toolbarControls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sortLabel {
+  font-size: 14px;
+  color: var(--exl-tab);
+}
+
+.sortSelect {
+  min-width: 132px;
+}
+
+.sheetTitle {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 300;
+  color: var(--exl-ink);
+}
+
+.chipMore {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--exl-tab);
+}
+
 .searchBar {
   position: relative;
   overflow: hidden;
@@ -413,6 +453,13 @@
   margin-bottom: 16px;
 }
 
+.sort {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
 .count {
   font-size: 14px;
   color: var(--exl-tab);
@@ -424,13 +471,6 @@
   font-weight: 500;
   color: var(--exl-primary);
   font-variant-numeric: tabular-nums;
-}
-
-.sort {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 14px;
 }
 
 .mobileFiltersBtn {
@@ -667,34 +707,69 @@ a.primaryBtn:hover,
 
 @media (max-width: 900px) {
   .page {
-    padding: 24px 16px 64px;
+    padding: 20px 16px 72px;
   }
 
   .embedded {
-    padding: 0 4px 8px;
+    padding: 0;
     max-width: 100%;
   }
 
+  .heroBlock {
+    margin-bottom: 4px;
+  }
+
   .heading {
-    font-size: clamp(28px, 8vw, 36px);
+    font-size: clamp(28px, 8vw, 34px);
     line-height: 1.15;
   }
 
   .sub {
-    margin-bottom: 20px;
-    font-size: 15px;
-    line-height: 22px;
+    margin-bottom: 16px;
+    font-size: 14px;
+    line-height: 21px;
+    max-width: none;
+  }
+
+  .subFull {
+    display: none;
+  }
+
+  .subShort {
+    display: inline;
   }
 
   .searchBar {
     grid-template-columns: 1fr;
-    padding: 14px;
-    gap: 10px;
-    margin-bottom: 20px;
+    padding: 12px;
+    gap: 8px;
+    margin-bottom: 14px;
+    box-shadow: 0 8px 24px rgba(46, 54, 67, 0.05);
+    transform: none;
+  }
+
+  .searchBar:focus-within {
+    transform: none;
+  }
+
+  .signalRow {
+    display: none;
+  }
+
+  .input,
+  .select {
+    min-height: 44px;
+    font-size: 16px;
   }
 
   .searchBtn {
     width: 100%;
+    min-height: 46px;
+    box-shadow: none;
+  }
+
+  .searchBtn:hover {
+    transform: none;
   }
 
   .layout {
@@ -706,29 +781,90 @@ a.primaryBtn:hover,
   }
 
   .toolbar {
-    gap: 10px;
-    align-items: stretch;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px 12px;
+    align-items: center;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(213, 215, 217, 0.75);
   }
 
-  .sort {
+  .count {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-size: 13px;
+  }
+
+  .toolbarControls {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 8px;
     width: 100%;
-    flex-wrap: wrap;
-    justify-content: space-between;
   }
 
-  .sort .select {
-    flex: 1 1 auto;
+  .sortLabel {
+    display: none;
+  }
+
+  .sortSelect {
     min-width: 0;
-    max-width: 100%;
+    width: 100%;
   }
 
   .mobileFiltersBtn {
     display: inline-flex;
     min-height: 44px;
-    flex: 0 0 auto;
+    min-width: 96px;
+    justify-content: center;
   }
 
   .card {
-    padding: 18px 16px 18px 18px;
+    padding: 16px;
+    margin-bottom: 12px;
+    box-shadow: none;
+  }
+
+  .card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .cardTitle {
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  .meta {
+    gap: 6px;
+  }
+
+  .chip {
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+
+  .actions {
+    margin-top: 14px;
+    gap: 8px;
+  }
+
+  .primaryBtn,
+  .ghostBtn {
+    min-height: 42px;
+    flex: 1 1 auto;
+  }
+
+  .sheet {
+    padding: 16px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+    border-radius: 16px 16px 0 0;
+    max-height: min(88vh, 720px);
+  }
+
+  .sheetHeader {
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--exl-soft);
   }
 }

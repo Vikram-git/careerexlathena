@@ -30,11 +30,14 @@ export function JobCard({ job, saved, onToggleSave }: JobCardProps) {
         <span className={styles.chip}>{formatPostedAgo(job.postedAt)}</span>
       </div>
       <div className={styles.skills}>
-        {job.skills.map((skill) => (
+        {job.skills.slice(0, 3).map((skill) => (
           <span key={skill} className={styles.chip}>
             {skill}
           </span>
         ))}
+        {job.skills.length > 3 ? (
+          <span className={styles.chipMore}>+{job.skills.length - 3}</span>
+        ) : null}
       </div>
       <div className={styles.actions}>
         <Link

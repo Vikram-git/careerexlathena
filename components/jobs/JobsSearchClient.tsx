@@ -110,16 +110,23 @@ export function JobsSearchClient({
   return (
     <div className={embedded ? styles.embedded : styles.page}>
       <div className={`exlc-reveal ${styles.heroBlock}`}>
-        <p className={styles.liveBadge} aria-hidden="true">
-          <span className={styles.liveDot} />
-          Live openings
-        </p>
         {embedded ? null : (
-          <h1 className={styles.heading}>Open opportunities</h1>
+          <>
+            <p className={styles.liveBadge} aria-hidden="true">
+              <span className={styles.liveDot} />
+              Live openings
+            </p>
+            <h1 className={styles.heading}>Open opportunities</h1>
+          </>
         )}
         <p className={styles.sub}>
-          Search ExlAthena roles across Kuala Lumpur, Chennai, and Mumbai.
-          Filters sync to the URL — shareable and bookmarkable.
+          <span className={styles.subFull}>
+            Search ExlAthena roles across Kuala Lumpur, Chennai, and Mumbai.
+            Filters sync to the URL — shareable and bookmarkable.
+          </span>
+          <span className={styles.subShort}>
+            KL · Chennai · Mumbai — search and filter open roles.
+          </span>
         </p>
       </div>
 
@@ -140,6 +147,7 @@ export function JobsSearchClient({
           placeholder="Skill, title, or keyword"
           value={filters.q}
           onChange={(e) => update({ q: e.target.value, page: 1 })}
+          enterKeyHint="search"
         />
         <label className="exlc-sr-only" htmlFor="exlc-loc-top">
           Location
@@ -161,7 +169,7 @@ export function JobsSearchClient({
           <span className={styles.countNum}>{animatedCount}</span> job
           {result.total === 1 ? "" : "s"} found
         </p>
-        <div className={styles.sort}>
+        <div className={styles.toolbarControls}>
           <button
             type="button"
             className={`${styles.ghostBtn} ${styles.mobileFiltersBtn}`}
@@ -169,10 +177,12 @@ export function JobsSearchClient({
           >
             Filters
           </button>
-          <label htmlFor="exlc-sort">Sort</label>
+          <label className={styles.sortLabel} htmlFor="exlc-sort">
+            Sort
+          </label>
           <select
             id="exlc-sort"
-            className={styles.select}
+            className={`${styles.select} ${styles.sortSelect}`}
             value={filters.sort}
             onChange={(e) =>
               update({
@@ -270,7 +280,10 @@ export function JobsSearchClient({
             onClick={(e) => e.stopPropagation()}
           >
             <div className={styles.sheetHeader}>
-              <span className={styles.filterEyebrow}>Mobile</span>
+              <div>
+                <p className={styles.filterEyebrow}>Refine</p>
+                <h2 className={styles.sheetTitle}>Filters</h2>
+              </div>
               <button
                 type="button"
                 className={styles.ghostBtn}

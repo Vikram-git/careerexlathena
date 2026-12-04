@@ -37,8 +37,13 @@ body.exlc-body {
 
 @media (max-width: 768px) {
   :root {
-    --exl-header-height: 64px;
+    --exl-header-height: 60px;
     --exl-container-pad: 16px;
+  }
+
+  body.exlc-body {
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
   }
 
   #overview,
@@ -47,7 +52,7 @@ body.exlc-body {
   #testimonials,
   #notices,
   #be-who-you-are {
-    scroll-margin-top: calc(var(--exl-header-height) + 48px);
+    scroll-margin-top: calc(var(--exl-header-height) + 56px);
   }
 }
 
