@@ -10,6 +10,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   overflow-x: clip;
+  scroll-behavior: smooth;
 }
 
 body.exlc-body {
@@ -22,6 +23,32 @@ body.exlc-body {
   background-color: var(--exl-neutral);
   overflow-x: clip;
   max-width: 100vw;
+}
+
+/* Sticky header + section nav clearance for in-page anchors */
+#overview,
+#opportunities,
+#why-exl,
+#testimonials,
+#notices,
+#be-who-you-are {
+  scroll-margin-top: calc(var(--exl-header-height) + 56px);
+}
+
+@media (max-width: 768px) {
+  :root {
+    --exl-header-height: 64px;
+    --exl-container-pad: 16px;
+  }
+
+  #overview,
+  #opportunities,
+  #why-exl,
+  #testimonials,
+  #notices,
+  #be-who-you-are {
+    scroll-margin-top: calc(var(--exl-header-height) + 48px);
+  }
 }
 
 .exlc-root {

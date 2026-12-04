@@ -287,3 +287,24 @@
 .spacer {
   height: var(--exl-header-height);
 }
+
+@media (max-width: 768px) {
+  .inner {
+    padding: 0 16px;
+    gap: 12px;
+  }
+
+  .logo {
+    height: 28px;
+    max-width: min(148px, 48vw);
+  }
+
+  .menuBtn {
+    width: 42px;
+    height: 42px;
+  }
+
+  .drawerNav {
+    padding: 12px 16px 20px;
+  }
+}
