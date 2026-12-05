@@ -14,6 +14,25 @@ export default defineConfig({
     ],
     // Local object store shares `.data/careers` — avoid cross-file races
     fileParallelism: false,
+    setupFiles: ["allure-vitest/setup"],
+    reporters: [
+      "default",
+      [
+        "allure-vitest/reporter",
+        {
+          resultsDir: "allure-results",
+          environmentInfo: {
+            framework: "vitest",
+            app: "exlathena-careers",
+            node_version: process.version,
+          },
+          globalLabels: {
+            layer: "unit",
+            project: "exlathena-careers",
+          },
+        },
+      ],
+    ],
   },
   resolve: {
     alias: {

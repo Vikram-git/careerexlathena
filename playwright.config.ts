@@ -7,6 +7,21 @@ export default defineConfig({
   retries: process.env.CI ? 2 : 0,
   timeout: 120_000,
   expect: { timeout: 15_000 },
+  reporter: [
+    ["list"],
+    [
+      "allure-playwright",
+      {
+        detail: true,
+        suiteTitle: true,
+        resultsDir: "allure-results",
+        environmentInfo: {
+          framework: "playwright",
+          app: "exlathena-careers",
+        },
+      },
+    ],
+  ],
   use: {
     baseURL: process.env.PLAYWRIGHT_BASE_URL ?? "http://127.0.0.1:3000",
     trace: "on-first-retry",
@@ -22,3 +37,4 @@ export default defineConfig({
     timeout: 120_000,
   },
 });
+

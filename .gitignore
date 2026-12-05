@@ -6,6 +6,8 @@ out/
 coverage/
 playwright-report/
 test-results/
+allure-results/
+allure-report/
 e2e/visual-output/
 cdk.out/
 *.log
