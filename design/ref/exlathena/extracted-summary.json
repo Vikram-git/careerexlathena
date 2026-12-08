@@ -1,0 +1,212 @@
+{
+  "cssVars": [
+    {
+      "name": "danger",
+      "value": "#c4334a"
+    },
+    {
+      "name": "ease",
+      "value": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "name": "faint",
+      "value": "#8A97A6"
+    },
+    {
+      "name": "font-body",
+      "value": "\"IBM Plex Sans\", sans-serif"
+    },
+    {
+      "name": "font-display",
+      "value": "\"Outfit\", sans-serif"
+    },
+    {
+      "name": "green",
+      "value": "#0A2540"
+    },
+    {
+      "name": "green-2",
+      "value": "#1B4F82"
+    },
+    {
+      "name": "green-soft",
+      "value": "rgba(10, 37, 64, 0.10)"
+    },
+    {
+      "name": "ink",
+      "value": "#0A2540"
+    },
+    {
+      "name": "ink-2",
+      "value": "#061828"
+    },
+    {
+      "name": "line",
+      "value": "rgba(10, 37, 64, 0.08)"
+    },
+    {
+      "name": "line-strong",
+      "value": "rgba(10, 37, 64, 0.15)"
+    },
+    {
+      "name": "max",
+      "value": "1240px"
+    },
+    {
+      "name": "max",
+      "value": "clamp(1240px, 80vw, 2000px)"
+    },
+    {
+      "name": "muted",
+      "value": "#5B6B7C"
+    },
+    {
+      "name": "nav-h",
+      "value": "72px"
+    },
+    {
+      "name": "ok",
+      "value": "#0A2540"
+    },
+    {
+      "name": "paper",
+      "value": "#ffffff"
+    },
+    {
+      "name": "paper-2",
+      "value": "#f4f6f9"
+    },
+    {
+      "name": "paper-3",
+      "value": "#e6ebf2"
+    },
+    {
+      "name": "peak",
+      "value": "0.7"
+    },
+    {
+      "name": "peak",
+      "value": "0.8"
+    },
+    {
+      "name": "radius",
+      "value": "22px"
+    },
+    {
+      "name": "radius-sm",
+      "value": "14px"
+    },
+    {
+      "name": "rx",
+      "value": "0deg"
+    },
+    {
+      "name": "ry",
+      "value": "0deg"
+    },
+    {
+      "name": "shadow-green",
+      "value": "0 22px 70px rgba(10, 37, 64, 0.22)"
+    },
+    {
+      "name": "shadow-lg",
+      "value": "0 40px 110px rgba(10, 37, 64, 0.16)"
+    },
+    {
+      "name": "shadow-md",
+      "value": "0 22px 60px rgba(10, 37, 64, 0.10)"
+    },
+    {
+      "name": "shadow-sm",
+      "value": "0 6px 20px rgba(10, 37, 64, 0.05)"
+    },
+    {
+      "name": "text",
+      "value": "#0A2540"
+    },
+    {
+      "name": "tx",
+      "value": "0px"
+    },
+    {
+      "name": "ty",
+      "value": "0px"
+    },
+    {
+      "name": "warn",
+      "value": "#c47f00"
+    }
+  ],
+  "hexColors": [
+    "#061828",
+    "#0A2540",
+    "#0b6b3a",
+    "#1B4F82",
+    "#1aff8c",
+    "#5B6B7C",
+    "#8A97A6",
+    "#8a3a7a",
+    "#9BB8D4",
+    "#9C3F8C",
+    "#B84EA0",
+    "#C25FAE",
+    "#C5D5E8",
+    "#D46EBE",
+    "#E9A6DA",
+    "#FFC8EE",
+    "#a66a00",
+    "#c4334a",
+    "#c47f00",
+    "#e6ebf2",
+    "#f4f6f9",
+    "#fff",
+    "#ffffff"
+  ],
+  "keyframes": [
+    "corpTileIn",
+    "heroIn",
+    "mobileCardIn",
+    "dashRise",
+    "badgePop",
+    "pageEnter",
+    "livePulse",
+    "brandShimmer",
+    "dashFlow",
+    "pulseRing",
+    "floatCard",
+    "marquee",
+    "mgDash",
+    "mgPulse",
+    "mgHalo",
+    "barPulse",
+    "fadeUp",
+    "prodLoad",
+    "orbitSpin",
+    "gisPulse",
+    "mapPing",
+    "heroIn",
+    "kgBreath",
+    "shock",
+    "nodePulse",
+    "floatGlow",
+    "sheen",
+    "gaugeSpin",
+    "swirl",
+    "indKen",
+    "laneFlow",
+    "fleet1",
+    "fleet2",
+    "fleet3",
+    "physScan",
+    "physBox",
+    "pdmPulse",
+    "indMarquee",
+    "sparkle",
+    "archDash",
+    "deployFlow"
+  ],
+  "fontFamilies": [
+    "var(--font-body)",
+    "var(--font-display)"
+  ]
+}

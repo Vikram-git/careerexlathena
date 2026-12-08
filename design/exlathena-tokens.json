@@ -1,0 +1,52 @@
+{
+  "source": "https://www.exlathena.com/",
+  "extractedAt": "2026-12-08",
+  "themeColor": {
+    "home": "#0A2540",
+    "contact": "#ffffff"
+  },
+  "fonts": {
+    "body": "IBM Plex Sans",
+    "display": "Outfit",
+    "google": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap",
+    "weights": {
+      "body": [400, 500, 600, 700],
+      "display": [500, 600, 700, 800]
+    }
+  },
+  "colors": {
+    "ink": "#0A2540",
+    "ink2": "#061828",
+    "green": "#0A2540",
+    "green2": "#1B4F82",
+    "muted": "#5B6B7C",
+    "faint": "#8A97A6",
+    "paper": "#ffffff",
+    "paper2": "#f4f6f9",
+    "paper3": "#e6ebf2",
+    "danger": "#c4334a",
+    "warn": "#c47f00",
+    "accentPink": "#B84EA0"
+  },
+  "radii": { "sm": "14px", "lg": "22px" },
+  "shadows": {
+    "sm": "0 6px 20px rgba(10, 37, 64, 0.05)",
+    "md": "0 22px 60px rgba(10, 37, 64, 0.10)",
+    "lg": "0 40px 110px rgba(10, 37, 64, 0.16)"
+  },
+  "layout": { "max": "1240px", "navH": "72px" },
+  "ease": "cubic-bezier(0.16, 1, 0.3, 1)",
+  "logos": {
+    "lightSurface": "/brand/exlathena-logo-dark.png",
+    "darkSurface": "/brand/exlathena-logo.png"
+  },
+  "keyframes": [
+    "corpTileIn",
+    "heroIn",
+    "livePulse",
+    "marquee",
+    "fadeUp",
+    "orbitSpin",
+    "nodePulse"
+  ]
+}

@@ -1,0 +1,54 @@
+/* ExlAthena marketing-site brand overlay (extracted from www.exlathena.com) */
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap");
+
+:root {
+  --exa-ink: #0a2540;
+  --exa-ink-2: #061828;
+  --exa-green: #0a2540;
+  --exa-green-2: #1b4f82;
+  --exa-muted: #5b6b7c;
+  --exa-faint: #8a97a6;
+  --exa-paper: #ffffff;
+  --exa-paper-2: #f4f6f9;
+  --exa-paper-3: #e6ebf2;
+  --exa-danger: #c4334a;
+  --exa-warn: #c47f00;
+  --exa-radius: 22px;
+  --exa-radius-sm: 14px;
+  --exa-max: 1240px;
+  --exa-nav-h: 72px;
+  --exa-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --exa-font-body: "IBM Plex Sans", sans-serif;
+  --exa-font-display: "Outfit", sans-serif;
+  --exa-shadow-sm: 0 6px 20px rgba(10, 37, 64, 0.05);
+  --exa-shadow-md: 0 22px 60px rgba(10, 37, 64, 0.1);
+  --exa-shadow-lg: 0 40px 110px rgba(10, 37, 64, 0.16);
+
+  /* Map legacy careers tokens → ExlAthena brand */
+  --exl-primary: #0a2540;
+  --exl-primary-hover: #1b4f82;
+  --exl-slate: #0a2540;
+  --exl-ink: #0a2540;
+  --exl-white: #ffffff;
+  --exl-neutral: #f4f6f9;
+  --exl-soft: #e6ebf2;
+  --exl-tab: #5b6b7c;
+  --exl-shade-1: #5b6b7c;
+  --exl-nav-muted: #5b6b7c;
+  --exl-label-muted: #8a97a6;
+  --exl-header-height: 72px;
+  --exl-container-max: 1240px;
+  --exl-font-sans: var(--exa-font-body);
+}
+
+body.exlc-body {
+  font-family: var(--exa-font-body);
+  background: var(--exa-paper-2);
+  color: var(--exa-ink);
+}
+
+h1,
+h2,
+.h-display {
+  font-family: var(--exa-font-display);
+}
