@@ -59,6 +59,9 @@ export function buildDemoDraft(
     return { questionId: q.id, value: "Demo answer" };
   });
 
+  const intern =
+    job.employmentType === "internship" || (job.experienceMaxYears ?? 99) <= 1;
+
   return {
     version: 1,
     jobId: job.id,
@@ -76,63 +79,87 @@ export function buildDemoDraft(
       mobileE164: "+919876543210",
       currentLocation: `${job.location}, ${job.country}`,
     },
-    experience: {
-      level: "experienced",
-      totalYears: 4,
-      totalMonths: 6,
-      currentCompany: "Demo Supply Co",
-      currentDesignation: "Software Engineer",
-      currentCtc: "18",
-      expectedCtc: "24",
-      ctcCurrency: "INR",
-      noticePeriod: "30" as const,
-      history: [
-        {
-          company: "Demo Supply Co",
-          title: "Software Engineer",
-          from: "2022-01",
-          to: "",
-          isPresent: true,
-          location: job.location,
-          description: "Built APIs and knowledge-graph integrations for planners.",
+    experience: intern
+      ? {
+          level: "fresher",
+          totalYears: 0,
+          totalMonths: 0,
+          currentCompany: "",
+          currentDesignation: "",
+          currentCtc: "",
+          expectedCtc: "3",
+          ctcCurrency: "INR",
+          noticePeriod: "immediate" as const,
+          history: [],
+        }
+      : {
+          level: "experienced",
+          totalYears: 4,
+          totalMonths: 6,
+          currentCompany: "Demo Supply Co",
+          currentDesignation: "Software Engineer",
+          currentCtc: "18",
+          expectedCtc: "24",
+          ctcCurrency: "INR",
+          noticePeriod: "30" as const,
+          history: [
+            {
+              company: "Demo Supply Co",
+              title: "Software Engineer",
+              from: "2022-01",
+              to: "",
+              isPresent: true,
+              location: job.location,
+              description:
+                "Built APIs and knowledge-graph integrations for planners.",
+            },
+            {
+              company: "Orbit Logistics",
+              title: "Junior Developer",
+              from: "2020-06",
+              to: "2021-12",
+              isPresent: false,
+              location: "Remote",
+              description: "Worked on inventory and tracking tooling.",
+            },
+          ],
         },
-        {
-          company: "Orbit Logistics",
-          title: "Junior Developer",
-          from: "2020-06",
-          to: "2021-12",
-          isPresent: false,
-          location: "Remote",
-          description: "Worked on inventory and tracking tooling.",
-        },
-      ],
-    },
     education: {
-      highestQualification: "B.Tech Computer Science",
+      highestQualification: intern
+        ? "B.Tech Computer Science (pursuing)"
+        : "B.Tech Computer Science",
       education: [
         {
           degree: "B.Tech Computer Science",
-          specialization: "Information Systems",
+          specialization: intern ? "Analytics" : "Information Systems",
           institution: "Demo Institute of Technology",
-          year: 2020,
+          year: intern ? 2027 : 2020,
           grade: "8.4 CGPA",
         },
       ],
-      certifications: [
-        {
-          name: "AWS Cloud Practitioner",
-          issuer: "Amazon Web Services",
-          year: 2023,
-        },
-      ],
+      certifications: intern
+        ? [
+            {
+              name: "Google Data Analytics",
+              issuer: "Coursera",
+              year: 2025,
+            },
+          ]
+        : [
+            {
+              name: "AWS Cloud Practitioner",
+              issuer: "Amazon Web Services",
+              year: 2023,
+            },
+          ],
     },
     skills: {
       skills: [
-        ...(job.skills?.slice(0, 3) ?? []),
+        ...(job.skills?.slice(0, 4) ?? []),
         "Python",
-        "TypeScript",
         "SQL",
-        "System Design",
+        "Excel",
+        ...(intern ? ["Tableau"] : ["TypeScript", "System Design"]),
       ].filter((v, i, a) => a.indexOf(v) === i),
       languages: ["English", "Tamil"],
       linkedinUrl: "https://www.linkedin.com/in/demo-ada-lovelace",
@@ -146,8 +173,9 @@ export function buildDemoDraft(
       preferredWorkMode: job.workMode === "remote" ? "remote" : "hybrid",
     },
     documents: {
-      coverLetterText:
-        "I am excited to apply for this ExlAthena role. My background spans supply-chain systems and full-stack product engineering, and I would welcome the chance to contribute to your knowledge graph platform.",
+      coverLetterText: intern
+        ? "I am applying for the ExlAthena supply-chain analytics internship. Through coursework in Python, SQL, and operations analytics, I am eager to help turn ERP/MES history into graph-ready insights for planning teams."
+        : "I am excited to apply for this ExlAthena role. My background spans supply-chain systems and full-stack product engineering, and I would welcome the chance to contribute to your knowledge graph platform.",
       otherFiles: [],
     },
     preferences: {

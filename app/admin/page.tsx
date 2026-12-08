@@ -128,17 +128,40 @@ export default function AdminPage() {
       </ul>
 
       <h2 className={styles.sub}>Outbox pending ({pending.length})</h2>
+      {pending.length === 0 ? (
+        <p className={styles.sub}>No pending deliveries.</p>
+      ) : (
+        <p className={styles.sub}>
+          Local deliveries need the mock webhook running:{" "}
+          <code>node scripts/mock-company-webhook.mjs</code>
+        </p>
+      )}
       <ul>
         {pending.map((r) => (
           <li key={r.id}>
             {r.type} {r.id} · attempts {r.attempts}
             {r.lastError ? ` · ${r.lastError}` : ""}
+            <button
+              type="button"
+              className={styles.btn}
+              style={{ marginLeft: 8, minHeight: 32, padding: "0 12px" }}
+              onClick={() => {
+                void fetch("/api/admin/outbox/retry", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ id: r.id }),
+                }).then(() => load());
+              }}
+            >
+              Retry
+            </button>
           </li>
         ))}
       </ul>
 
       <h2 className={styles.sub}>Outbox dead ({dead.length})</h2>
       <ul>
+        {dead.length === 0 ? <li>None</li> : null}
         {dead.map((r) => (
           <li key={r.id}>
             {r.type} {r.id} · {r.lastError}

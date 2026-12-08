@@ -15,17 +15,17 @@
 .heading {
   margin: 0;
   font-family: var(--exl-font-sans);
-  font-size: 32px;
-  font-weight: 300;
-  line-height: 40px;
-  color: var(--exl-ink);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #0a2540 !important;
 }
 
 .body p {
   margin: 0 0 16px;
   font-size: 16px;
-  line-height: 24px;
-  color: var(--exl-ink);
+  line-height: 1.55;
+  color: #0a2540 !important;
 }
 
 .links {
@@ -39,8 +39,10 @@
 
 .link {
   font-size: 16px;
-  font-weight: 300;
-  color: var(--exl-primary);
+  font-weight: 600;
+  color: #1b4f82 !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 @media (max-width: 900px) {

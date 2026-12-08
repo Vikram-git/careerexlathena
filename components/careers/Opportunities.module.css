@@ -29,11 +29,11 @@
 .heading {
   margin: 10px 0 0;
   font-family: var(--exl-font-sans);
-  font-size: 42px;
-  font-weight: 300;
-  line-height: 50px;
-  letter-spacing: -0.4px;
-  color: #0a2540;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: #0a2540 !important;
 }
 
 @media (max-width: 768px) {

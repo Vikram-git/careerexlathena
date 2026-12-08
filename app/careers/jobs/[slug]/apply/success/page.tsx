@@ -90,15 +90,12 @@ function SuccessInner() {
         </div>
 
         <h2 className={styles.panelTitle}>What happens next</h2>
-        <ol style={{ lineHeight: 1.7, paddingLeft: 20 }}>
+        <ol className={styles.successList}>
           <li>Save your tracker link — it is your secure status access.</li>
           <li>Our recruiting team reviews your full profile.</li>
           <li>
             Check progress anytime on your{" "}
-            <Link href={trackerHref} style={{ color: "var(--exl-primary)" }}>
-              application tracker
-            </Link>
-            .
+            <Link href={trackerHref}>application tracker</Link>.
           </li>
         </ol>
 
@@ -133,20 +130,10 @@ function SuccessInner() {
           </p>
         ) : null}
 
-        <p style={{ marginTop: 24 }}>
-          <Link
-            href={`/careers/jobs/${params.slug}`}
-            style={{ color: "var(--exl-primary)" }}
-          >
-            Back to job
-          </Link>
+        <p className={styles.successFooterLinks}>
+          <Link href={`/careers/jobs/${params.slug}`}>Back to job</Link>
           {" · "}
-          <Link
-            href="/careers#opportunities"
-            style={{ color: "var(--exl-primary)" }}
-          >
-            Browse more jobs
-          </Link>
+          <Link href="/careers#opportunities">Browse more jobs</Link>
         </p>
       </div>
     </div>

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
+import { AdminCandidateProfile } from "./AdminCandidateProfile";
 import styles from "./apply.module.css";
 
 type Props = {
@@ -20,6 +21,10 @@ type StatusPayload = {
   candidate?: { firstName?: string; lastName?: string };
 };
 
+type AdminPayload = Parameters<
+  typeof AdminCandidateProfile
+>[0]["data"];
+
 const PIPELINE = [
   "submitted",
   "under_review",
@@ -33,20 +38,85 @@ function prettyStatus(s: string) {
 }
 
 export function ApplicationStatusClient({ applicationId, token }: Props) {
+  const [mode, setMode] = useState<"loading" | "admin" | "candidate">(
+    "loading",
+  );
+  const [adminData, setAdminData] = useState<AdminPayload | null>(null);
   const [data, setData] = useState<StatusPayload | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
+  const [resolvedToken, setResolvedToken] = useState(token);
 
-  const load = useCallback(async () => {
-    if (!token) {
-      setError("Add ?token= from your confirmation link to view status.");
+  useEffect(() => {
+    if (token) {
+      setResolvedToken(token);
+      return;
+    }
+    try {
+      const raw = sessionStorage.getItem(`exlc-app-receipt:${applicationId}`);
+      if (!raw) return;
+      const parsed = JSON.parse(raw) as { token?: string };
+      if (!parsed.token) return;
+      setResolvedToken(parsed.token);
+      const url = new URL(window.location.href);
+      url.searchParams.set("token", parsed.token);
+      window.history.replaceState({}, "", url.toString());
+    } catch {
+      /* ignore */
+    }
+  }, [applicationId, token]);
+
+  const loadAdmin = useCallback(async () => {
+    setRefreshing(true);
+    setError(null);
+    try {
+      const meRes = await fetch("/api/auth/me");
+      if (!meRes.ok) {
+        setMode("candidate");
+        return false;
+      }
+      const me = (await meRes.json()) as {
+        user?: { role?: string } | null;
+      };
+      const role = me.user?.role;
+      if (role !== "admin" && role !== "recruiter") {
+        setMode("candidate");
+        return false;
+      }
+      const res = await fetch(
+        `/api/admin/applications/${encodeURIComponent(applicationId)}`,
+      );
+      const json = (await res.json()) as AdminPayload & { error?: string };
+      if (!res.ok) {
+        setError(json.error ?? "Unable to load candidate profile");
+        setMode("admin");
+        setAdminData(null);
+        return true;
+      }
+      setAdminData(json);
+      setMode("admin");
+      return true;
+    } catch {
+      setMode("candidate");
+      return false;
+    } finally {
+      setRefreshing(false);
+    }
+  }, [applicationId]);
+
+  const loadCandidate = useCallback(async () => {
+    if (!resolvedToken) {
+      setError(
+        "Open this page from your confirmation tracker link (it includes ?token=…), or log in as admin/recruiter to view the full candidate profile.",
+      );
+      setData(null);
       return;
     }
     setRefreshing(true);
     try {
       const res = await fetch(
-        `/api/applications/${encodeURIComponent(applicationId)}?token=${encodeURIComponent(token)}`,
+        `/api/applications/${encodeURIComponent(applicationId)}?token=${encodeURIComponent(resolvedToken)}`,
       );
       const json = (await res.json()) as StatusPayload & { error?: string };
       if (!res.ok) {
@@ -61,11 +131,16 @@ export function ApplicationStatusClient({ applicationId, token }: Props) {
     } finally {
       setRefreshing(false);
     }
-  }, [applicationId, token]);
+  }, [applicationId, resolvedToken]);
 
   useEffect(() => {
-    void load();
-  }, [load]);
+    void (async () => {
+      const isAdmin = await loadAdmin();
+      if (!isAdmin) {
+        await loadCandidate();
+      }
+    })();
+  }, [loadAdmin, loadCandidate]);
 
   const current = data?.status?.status ?? "unknown";
   const history = data?.status?.history ?? [];
@@ -81,43 +156,80 @@ export function ApplicationStatusClient({ applicationId, token }: Props) {
     }
   }
 
+  if (mode === "loading") {
+    return (
+      <div className={styles.shell}>
+        <div className={styles.successBox}>
+          <p>Loading application…</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (mode === "admin") {
+    return (
+      <div className={styles.shell}>
+        {error && !adminData ? (
+          <div className={styles.successBox}>
+            <p className={styles.error} role="alert">
+              {error}
+            </p>
+            <p className={styles.successFooterLinks}>
+              <Link href="/admin">Back to admin</Link>
+              {" · "}
+              <Link href="/login">Log in</Link>
+            </p>
+          </div>
+        ) : null}
+        {adminData ? (
+          <AdminCandidateProfile
+            data={adminData}
+            refreshing={refreshing}
+            onRefresh={() => void loadAdmin()}
+          />
+        ) : null}
+      </div>
+    );
+  }
+
   return (
     <div className={styles.shell}>
-      <p className={styles.jobMeta}>Application tracker</p>
-      <h1 className={styles.title}>Application status</h1>
-      <p>
-        Application ID: <strong className={styles.successId}>{applicationId}</strong>
-      </p>
-      {data?.jobTitle ? (
-        <p className={styles.hint}>
-          Role:{" "}
-          {data.jobSlug ? (
-            <Link href={`/careers/jobs/${data.jobSlug}`}>{data.jobTitle}</Link>
-          ) : (
-            data.jobTitle
-          )}
+      <div className={styles.successBox}>
+        <p className={styles.jobMeta}>Application tracker</p>
+        <h1 className={styles.title}>Application status</h1>
+        <p>
+          Application ID:{" "}
+          <strong className={styles.successId}>{applicationId}</strong>
         </p>
-      ) : null}
+        {data?.jobTitle ? (
+          <p className={styles.hint}>
+            Role:{" "}
+            {data.jobSlug ? (
+              <Link href={`/careers/jobs/${data.jobSlug}`}>{data.jobTitle}</Link>
+            ) : (
+              data.jobTitle
+            )}
+          </p>
+        ) : null}
 
-      {error ? (
-        <p className={styles.error} role="alert">
-          {error}
-        </p>
-      ) : null}
+        {error ? (
+          <p className={styles.error} role="alert">
+            {error}
+          </p>
+        ) : null}
 
-      {!error && !data ? <p>Loading status…</p> : null}
+        {!error && !data ? <p>Loading status…</p> : null}
 
-      {data ? (
-        <>
-          <div className={styles.successBox} style={{ marginTop: 20 }}>
-            <p style={{ margin: 0, textTransform: "capitalize" }}>
+        {data ? (
+          <>
+            <p style={{ margin: "16px 0 0", textTransform: "capitalize" }}>
               Current status:{" "}
-              <strong style={{ color: "var(--exl-primary)" }}>
+              <strong style={{ color: "#1b4f82" }}>
                 {prettyStatus(current)}
               </strong>
             </p>
             {data.status?.updatedAt ? (
-              <p className={styles.hint} style={{ marginBottom: 0 }}>
+              <p className={styles.hint}>
                 Updated {new Date(data.status.updatedAt).toLocaleString()}
               </p>
             ) : null}
@@ -142,56 +254,62 @@ export function ApplicationStatusClient({ applicationId, token }: Props) {
                 );
               })}
             </ol>
-          </div>
 
-          <h2 className={styles.panelTitle}>Timeline</h2>
-          {history.length === 0 ? (
-            <p className={styles.hint}>No history yet.</p>
-          ) : (
-            <ol className={styles.timeline}>
-              {[...history].reverse().map((h) => (
-                <li key={`${h.status}-${h.at}`}>
-                  <strong style={{ textTransform: "capitalize" }}>
-                    {prettyStatus(h.status)}
-                  </strong>
-                  <span className={styles.hint}>
-                    {" "}
-                    — {new Date(h.at).toLocaleString()}
-                  </span>
-                  {h.note ? <p className={styles.hint}>{h.note}</p> : null}
-                </li>
-              ))}
-            </ol>
-          )}
+            <h2 className={styles.panelTitle}>Timeline</h2>
+            {history.length === 0 ? (
+              <p className={styles.hint}>No history yet.</p>
+            ) : (
+              <ol className={styles.timeline}>
+                {[...history].reverse().map((h) => (
+                  <li key={`${h.status}-${h.at}`}>
+                    <strong style={{ textTransform: "capitalize" }}>
+                      {prettyStatus(h.status)}
+                    </strong>
+                    <span className={styles.hint}>
+                      {" "}
+                      — {new Date(h.at).toLocaleString()}
+                    </span>
+                    {h.note ? <p className={styles.hint}>{h.note}</p> : null}
+                  </li>
+                ))}
+              </ol>
+            )}
 
-          <div className={styles.actions} style={{ marginTop: 28 }}>
-            <button
-              type="button"
-              className={styles.btnGhost}
-              onClick={() => void load()}
-              disabled={refreshing}
-            >
-              {refreshing ? "Refreshing…" : "Refresh"}
-            </button>
-            <button
-              type="button"
-              className={styles.btnPrimary}
-              onClick={() => void copyLink()}
-            >
-              {copied ? "Link copied" : "Copy tracker link"}
-            </button>
-          </div>
-          <p className={styles.hint} style={{ marginTop: 12 }}>
-            Keep this link private — it is your secure access to this
-            application.
-          </p>
-          <p style={{ marginTop: 20 }}>
-            <Link href="/careers#opportunities">Browse more jobs</Link>
+            <div className={styles.actions} style={{ marginTop: 28 }}>
+              <button
+                type="button"
+                className={styles.btnGhost}
+                onClick={() => void loadCandidate()}
+                disabled={refreshing}
+              >
+                {refreshing ? "Refreshing…" : "Refresh"}
+              </button>
+              <button
+                type="button"
+                className={styles.btnPrimary}
+                onClick={() => void copyLink()}
+              >
+                {copied ? "Link copied" : "Copy tracker link"}
+              </button>
+            </div>
+            <p className={styles.hint} style={{ marginTop: 12 }}>
+              Keep this link private — it is your secure access to this
+              application.
+            </p>
+            <p className={styles.successFooterLinks}>
+              <Link href="/careers#opportunities">Browse more jobs</Link>
+              {" · "}
+              <Link href="/careers/alerts">Job alerts</Link>
+            </p>
+          </>
+        ) : (
+          <p className={styles.successFooterLinks}>
+            <Link href="/login">Admin / recruiter log in</Link>
             {" · "}
-            <Link href="/careers/alerts">Job alerts</Link>
+            <Link href="/careers">Back to careers</Link>
           </p>
-        </>
-      ) : null}
+        )}
+      </div>
     </div>
   );
 }

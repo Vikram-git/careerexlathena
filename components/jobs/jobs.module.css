@@ -1,7 +1,12 @@
 .page {
   max-width: var(--exl-container-max);
-  margin: 0 auto;
-  padding: 32px var(--exl-container-pad) 64px;
+  margin: 24px auto 64px;
+  padding: 32px var(--exl-container-pad) 40px;
+  background: #ffffff;
+  color: #0a2540;
+  border-radius: 22px;
+  border: 1px solid rgba(155, 184, 212, 0.22);
+  box-shadow: 0 24px 60px rgba(6, 24, 40, 0.28);
 }
 
 .embedded {
@@ -45,19 +50,19 @@
 .heading {
   margin: 0 0 8px;
   font-family: var(--exl-font-sans);
-  font-size: 42px;
-  font-weight: 300;
-  line-height: 50px;
-  color: var(--exl-ink);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #0a2540 !important;
 }
 
 .sub {
   margin: 0 0 28px;
   max-width: 52ch;
-  color: var(--exl-shade-1);
+  color: #5b6b7c !important;
   font-size: 16px;
-  line-height: 24px;
-  font-weight: 300;
+  line-height: 1.5;
+  font-weight: 400;
 }
 
 .subShort {

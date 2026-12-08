@@ -466,7 +466,7 @@ export function ApplyWizard({
         <div className={styles.demoBar}>
           <button
             type="button"
-            className={styles.btnGhost}
+            className={styles.demoBtn}
             disabled={!easyReady || submitting}
             onClick={() => {
               setParseNote(
@@ -483,7 +483,10 @@ export function ApplyWizard({
         </div>
       ) : (
         <div className={styles.demoBar}>
-          <Link href={`/login?next=/careers/jobs/${job.slug}/apply`} className={styles.btnGhost}>
+          <Link
+            href={`/login?next=/careers/jobs/${job.slug}/apply`}
+            className={styles.demoBtn}
+          >
             Log in for Easy Apply
           </Link>
           <span className={styles.demoHint}>
@@ -491,22 +494,20 @@ export function ApplyWizard({
           </span>
         </div>
       )}
-      {process.env.NODE_ENV !== "production" ? (
-        <div className={styles.demoBar}>
-          <button
-            type="button"
-            className={styles.btnGhost}
-            onClick={() => void fillDemoData()}
-            disabled={fillingDemo || submitting}
-          >
-            {fillingDemo ? "Filling demo…" : "Fill demo data"}
-          </button>
-          <span className={styles.demoHint}>
-            Auto-fills resume, experience, education, skills, questions,
-            documents, and preferences
-          </span>
-        </div>
-      ) : null}
+      <div className={styles.demoBar}>
+        <button
+          type="button"
+          className={`${styles.demoBtn} ${styles.demoBtnPrimary}`}
+          onClick={() => void fillDemoData()}
+          disabled={fillingDemo || submitting}
+        >
+          {fillingDemo ? "Filling demo…" : "Fill demo data (steps 1–8)"}
+        </button>
+        <span className={styles.demoHint}>
+          Auto-fills resume, experience, education, skills, questions,
+          documents, and preferences — then opens Review
+        </span>
+      </div>
 
       <Stepper
         step={step}
@@ -1901,15 +1902,175 @@ export function ApplyWizard({
             </div>
             {(
               [
-                [1, "Resume & basics", draft.basics],
-                [2, "Experience", draft.experience],
-                [3, "Education", draft.education],
-                [4, "Skills", draft.skills],
-                [5, "Job questions", draft.questions],
-                [6, "Documents", draft.documents],
-                [7, "Preferences", draft.preferences],
+                [
+                  1,
+                  "Resume & basics",
+                  [
+                    ["Resume", draft.basics?.resume?.fileName ?? "—"],
+                    [
+                      "Name",
+                      `${draft.basics?.firstName ?? ""} ${draft.basics?.lastName ?? ""}`.trim() ||
+                        "—",
+                    ],
+                    ["Email", draft.basics?.email ?? "—"],
+                    [
+                      "Mobile",
+                      draft.basics?.mobileE164 ||
+                        draft.basics?.mobileNational ||
+                        "—",
+                    ],
+                    ["Location", draft.basics?.currentLocation ?? "—"],
+                  ],
+                ],
+                [
+                  2,
+                  "Experience",
+                  [
+                    ["Level", draft.experience?.level ?? "—"],
+                    [
+                      "Total experience",
+                      `${draft.experience?.totalYears ?? 0}y ${draft.experience?.totalMonths ?? 0}m`,
+                    ],
+                    ["Current company", draft.experience?.currentCompany || "—"],
+                    [
+                      "Designation",
+                      draft.experience?.currentDesignation || "—",
+                    ],
+                    [
+                      "Expected CTC",
+                      draft.experience?.expectedCtc
+                        ? `${draft.experience.expectedCtc} ${draft.experience.ctcCurrency ?? ""}`.trim()
+                        : "—",
+                    ],
+                    [
+                      "Notice",
+                      draft.experience?.noticePeriod
+                        ? `${draft.experience.noticePeriod}${draft.experience.noticePeriod === "immediate" ? "" : " days"}`
+                        : "—",
+                    ],
+                  ],
+                ],
+                [
+                  3,
+                  "Education",
+                  [
+                    [
+                      "Highest qualification",
+                      draft.education?.highestQualification ?? "—",
+                    ],
+                    [
+                      "Schools",
+                      (draft.education?.education ?? [])
+                        .map(
+                          (e) =>
+                            `${e.degree}${e.institution ? ` · ${e.institution}` : ""}${e.year ? ` (${e.year})` : ""}`,
+                        )
+                        .join("; ") || "—",
+                    ],
+                    [
+                      "Certifications",
+                      (draft.education?.certifications ?? [])
+                        .map((c) => c.name)
+                        .join(", ") || "—",
+                    ],
+                  ],
+                ],
+                [
+                  4,
+                  "Skills",
+                  [
+                    [
+                      "Skills",
+                      (draft.skills?.skills ?? []).join(", ") || "—",
+                    ],
+                    [
+                      "Languages",
+                      (draft.skills?.languages ?? []).join(", ") || "—",
+                    ],
+                    ["LinkedIn", draft.skills?.linkedinUrl || "—"],
+                    ["GitHub", draft.skills?.githubUrl || "—"],
+                  ],
+                ],
+                [
+                  5,
+                  "Job questions",
+                  [
+                    [
+                      "Work authorized",
+                      draft.questions?.workAuthorized ? "Yes" : "No",
+                    ],
+                    [
+                      "Willing to relocate",
+                      draft.questions?.willingToRelocate ? "Yes" : "No",
+                    ],
+                    [
+                      "Preferred mode",
+                      draft.questions?.preferredWorkMode ?? "—",
+                    ],
+                    [
+                      "Screening answers",
+                      (draft.questions?.answers ?? [])
+                        .map((a) => {
+                          const q = job.screeningQuestions?.find(
+                            (sq) => sq.id === a.questionId,
+                          );
+                          return `${q?.label ?? a.questionId}: ${String(a.value)}`;
+                        })
+                        .join(" · ") || "—",
+                    ],
+                  ],
+                ],
+                [
+                  6,
+                  "Documents",
+                  [
+                    [
+                      "Cover letter",
+                      draft.documents?.coverLetterText
+                        ? draft.documents.coverLetterText.slice(0, 180) +
+                          (draft.documents.coverLetterText.length > 180
+                            ? "…"
+                            : "")
+                        : "—",
+                    ],
+                    [
+                      "Other files",
+                      (draft.documents?.otherFiles ?? [])
+                        .map((f) => f.fileName)
+                        .join(", ") || "None",
+                    ],
+                  ],
+                ],
+                [
+                  7,
+                  "Preferences",
+                  [
+                    [
+                      "How did you hear",
+                      draft.preferences?.howDidYouHear ?? "—",
+                    ],
+                    [
+                      "Job alerts (email)",
+                      draft.preferences?.jobAlertEmail ? "Yes" : "No",
+                    ],
+                    [
+                      "AI screening opt-out",
+                      draft.preferences?.aiScreeningOptOut ? "Yes" : "No",
+                    ],
+                    [
+                      "Privacy consent",
+                      draft.preferences?.privacyConsent?.accepted
+                        ? "Accepted"
+                        : "Not accepted",
+                    ],
+                    [
+                      "Impersonation ack",
+                      draft.preferences?.impersonationAck ? "Yes" : "No",
+                    ],
+                  ],
+                ],
               ] as const
-            ).map(([s, label, data]) => (
+            ).map(([s, label, rows]) => (
               <div key={s} className={styles.reviewBlock}>
                 <div className={styles.reviewHead}>
                   <h3>{label}</h3>
@@ -1921,17 +2082,14 @@ export function ApplyWizard({
                     Edit
                   </button>
                 </div>
-                <pre
-                  style={{
-                    whiteSpace: "pre-wrap",
-                    fontSize: 12,
-                    margin: 0,
-                    fontFamily: "var(--exl-font-sans)",
-                    color: "var(--exl-slate)",
-                  }}
-                >
-                  {JSON.stringify(data, null, 2)}
-                </pre>
+                <dl className={styles.reviewList}>
+                  {rows.map(([k, v]) => (
+                    <div key={k} className={styles.reviewRow}>
+                      <dt>{k}</dt>
+                      <dd>{v}</dd>
+                    </div>
+                  ))}
+                </dl>
               </div>
             ))}
             <TurnstileWidget onToken={setTurnstileToken} />

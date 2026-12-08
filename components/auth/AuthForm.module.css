@@ -52,6 +52,12 @@
   font-size: 15px;
   color: #fff;
   background: rgba(255, 255, 255, 0.06);
+  color-scheme: dark;
+}
+
+.select option {
+  color: #0a2540;
+  background: #fff;
 }
 
 .input::placeholder,
@@ -106,4 +112,20 @@
   font-weight: 500;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+.shell ul,
+.shell li,
+.shell p,
+.shell strong {
+  color: rgba(229, 238, 248, 0.92);
+}
+
+.shell a {
+  color: #fff;
+}
+
+.shell code {
+  color: #c5d5e8;
+  font-size: 0.92em;
 }

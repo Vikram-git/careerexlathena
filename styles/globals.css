@@ -17,13 +17,48 @@ html {
 body.exlc-body {
   margin: 0;
   font-family: var(--exl-font-sans);
-  font-size: var(--exl-type-p-size);
+  font-size: 16px;
   font-weight: var(--exl-type-p-weight);
-  line-height: var(--exl-type-p-line);
+  /* Relative line-height — fixed 20px crushed large headings site-wide */
+  line-height: 1.5;
   color: #e8eef5;
   background-color: #061828;
   overflow-x: clip;
   max-width: 100vw;
+}
+
+body.exlc-body h1,
+body.exlc-body h2,
+body.exlc-body h3,
+body.exlc-body h4 {
+  line-height: 1.2;
+}
+
+/* Opaque paper surfaces on the dark neural fabric */
+.exlc-paper {
+  background: #ffffff;
+  color: #0a2540;
+}
+
+.exlc-paper a:not([class]) {
+  color: #1b4f82;
+}
+
+.exlc-paper a:not([class]):hover {
+  color: #0a2540;
+}
+
+/* AOS failsafe — never leave sections permanently invisible */
+[data-aos].aos-init:not(.aos-animate) {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 /* Sticky header + section nav clearance for in-page anchors */

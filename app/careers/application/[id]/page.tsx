@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ApplicationStatusClient } from "@/components/apply/ApplicationStatusClient";
 
 export const metadata: Metadata = {
-  title: "Application status",
+  title: "Application · Candidate profile",
 };
 
 type PageProps = {
