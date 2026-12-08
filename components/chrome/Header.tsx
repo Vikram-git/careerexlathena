@@ -9,11 +9,12 @@ const PRIMARY_NAV = [
   { href: "https://www.exlathena.com/", label: "Product" },
   { href: "https://www.exlathena.com/integrations", label: "Integrations" },
   { href: "https://www.exlathena.com/#white-papers", label: "Resources" },
-  { href: "mailto:info@exlathena.com", label: "Contact" },
+  { href: "/contact", label: "Contact", internal: true },
 ] as const;
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const [loggedIn, setLoggedIn] = useState(false);
   const menuId = useId();
 
   useEffect(() => {
@@ -28,6 +29,15 @@ export function Header() {
       document.body.style.overflow = "";
     };
   }, [open]);
+
+  useEffect(() => {
+    void fetch("/api/auth/me")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data: { user?: unknown } | null) => {
+        setLoggedIn(Boolean(data?.user));
+      })
+      .catch(() => setLoggedIn(false));
+  }, []);
 
   const goCareersJobs = (e: MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
@@ -55,7 +65,7 @@ export function Header() {
               aria-label="ExlAthena home"
             >
               <Image
-                src="/brand/exlathena-logo.png"
+                src="/brand/exlathena-logo-dark.png"
                 alt="ExlAthena"
                 width={250}
                 height={37}
@@ -65,11 +75,21 @@ export function Header() {
             </Link>
 
             <nav className={styles.nav} aria-label="Primary">
-              {PRIMARY_NAV.map((item) => (
-                <a key={item.href} href={item.href} className={styles.navLink}>
-                  {item.label}
-                </a>
-              ))}
+              {PRIMARY_NAV.map((item) =>
+                "internal" in item && item.internal ? (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={styles.navLink}
+                  >
+                    {item.label}
+                  </Link>
+                ) : (
+                  <a key={item.href} href={item.href} className={styles.navLink}>
+                    {item.label}
+                  </a>
+                ),
+              )}
             </nav>
 
             <div className={styles.utils}>
@@ -80,12 +100,12 @@ export function Header() {
               >
                 Careers
               </Link>
-              <a href="https://www.exlathena.com/" className={styles.utilLink}>
-                Live ops
-              </a>
-              <a href="mailto:info@exlathena.com" className={styles.cta}>
-                Get in touch
-              </a>
+              <Link href={loggedIn ? "/dashboard" : "/login"} className={styles.utilLink}>
+                {loggedIn ? "Dashboard" : "Log in"}
+              </Link>
+              <Link href="/contact" className={styles.cta}>
+                Request demo
+              </Link>
             </div>
 
             <button
@@ -114,30 +134,37 @@ export function Header() {
             >
               Careers
             </Link>
-            <a
-              href="https://www.exlathena.com/"
+            <Link
+              href={loggedIn ? "/dashboard" : "/login"}
               className={styles.drawerLink}
               onClick={close}
             >
-              Live ops
-            </a>
-            {PRIMARY_NAV.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className={styles.drawerLink}
-                onClick={close}
-              >
-                {item.label}
-              </a>
-            ))}
-            <a
-              href="mailto:info@exlathena.com"
-              className={styles.drawerCta}
-              onClick={close}
-            >
-              Get in touch
-            </a>
+              {loggedIn ? "Dashboard" : "Log in"}
+            </Link>
+            {PRIMARY_NAV.map((item) =>
+              "internal" in item && item.internal ? (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={styles.drawerLink}
+                  onClick={close}
+                >
+                  {item.label}
+                </Link>
+              ) : (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className={styles.drawerLink}
+                  onClick={close}
+                >
+                  {item.label}
+                </a>
+              ),
+            )}
+            <Link href="/contact" className={styles.drawerCta} onClick={close}>
+              Request demo
+            </Link>
           </nav>
         </div>
         {open ? (

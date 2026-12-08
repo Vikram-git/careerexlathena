@@ -12,6 +12,8 @@ const HUBS = [
 const FOOTER_LINKS = [
   { href: "/careers#opportunities", label: "Open roles" },
   { href: "/careers/alerts", label: "Job alerts" },
+  { href: "/contact", label: "Request demo" },
+  { href: "/login", label: "Log in" },
   { href: "https://www.exlathena.com/", label: "Product", external: true },
   {
     href: careers.meta.privacyNoticeUrl,
