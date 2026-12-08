@@ -229,7 +229,9 @@
   font-size: clamp(1.8rem, 3.5vw, 2.6rem);
   font-weight: 700;
   letter-spacing: -0.03em;
+  line-height: 1.15;
   color: #fff !important;
+  -webkit-text-fill-color: #fff;
 }
 
 .ctaInner p {
