@@ -1,0 +1,135 @@
+.page {
+  max-width: var(--exa-max, 1240px);
+  margin: 0 auto;
+  padding: 40px 16px 80px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--exa-muted, #5b6b7c);
+}
+
+.title {
+  margin: 0 0 10px;
+  font-family: var(--exa-font-display, inherit);
+  font-size: clamp(30px, 5vw, 42px);
+  font-weight: 700;
+  color: var(--exa-ink, #0a2540);
+}
+
+.lead {
+  margin: 0 0 24px;
+  max-width: 48ch;
+  color: var(--exa-muted, #5b6b7c);
+  line-height: 1.5;
+}
+
+.form,
+.card {
+  background: #fff;
+  border: 1px solid rgba(10, 37, 64, 0.08);
+  border-radius: 22px;
+  padding: 20px;
+  box-shadow: var(--exa-shadow-sm);
+}
+
+.form {
+  display: grid;
+  gap: 12px;
+}
+
+.label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.input,
+.textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid rgba(10, 37, 64, 0.15);
+  border-radius: 14px;
+  font: inherit;
+}
+
+.textarea {
+  min-height: 120px;
+}
+
+.btn {
+  min-height: 46px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--exa-ink, #0a2540);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.error {
+  color: var(--exa-danger, #c4334a);
+  margin: 0;
+}
+
+.hp {
+  position: absolute;
+  left: -9999px;
+  opacity: 0;
+  height: 0;
+  width: 0;
+}
+
+.aside {
+  display: grid;
+  gap: 16px;
+}
+
+.cardTitle {
+  margin: 0 0 10px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.tab,
+.tabActive {
+  border: 1px solid rgba(10, 37, 64, 0.15);
+  background: #fff;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tabActive {
+  background: rgba(10, 37, 64, 0.08);
+  border-color: var(--exa-ink, #0a2540);
+  color: var(--exa-ink, #0a2540);
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
