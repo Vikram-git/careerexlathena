@@ -40,6 +40,7 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  serverExternalPackages: ["@node-rs/argon2"],
   images: {
     formats: ["image/webp", "image/avif"],
     remotePatterns: [

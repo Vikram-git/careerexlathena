@@ -16,13 +16,13 @@
     "allure:generate": "allure generate ./allure-results --clean -o ./allure-report",
     "allure:open": "allure open ./allure-report",
     "allure:serve": "allure serve ./allure-results",
-
     "tokens:generate": "tsx scripts/generate-tokens-css.ts",
     "extract:design": "tsx scripts/extract-design.ts",
     "job:publish": "tsx scripts/jobs-cli.ts publish",
     "job:close": "tsx scripts/jobs-cli.ts close",
     "job:list": "tsx scripts/jobs-cli.ts list",
     "apps:export": "tsx scripts/apps-export.ts",
+    "webhook:mock": "node scripts/mock-company-webhook.mjs",
     "postinstall": "pnpm tokens:generate"
   },
   "dependencies": {
@@ -33,9 +33,11 @@
     "@aws-sdk/s3-presigned-post": "^3.1182.0",
     "@aws-sdk/s3-request-presigner": "^3.758.0",
     "@hookform/resolvers": "^4.1.3",
+    "@node-rs/argon2": "^2.2.2",
     "@vercel/blob": "^2.9.0",
     "aos": "^2.3.4",
     "fuse.js": "^7.1.0",
+    "jose": "^6.3.0",
     "libphonenumber-js": "^1.12.6",
     "next": "^15.2.0",
     "react": "^19.0.0",
