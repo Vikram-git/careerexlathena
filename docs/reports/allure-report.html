@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>Allure Test Report — ExlAthena Careers</title>
+<style>
+  @page { size: A4; margin: 16mm; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; color: #1a1a1a; font-size: 11pt; }
+  h1 { font-size: 20pt; font-weight: 600; margin: 0 0 4px; }
+  .sub { color: #555; margin-bottom: 18px; }
+  .cards { display: flex; gap: 10px; margin: 16px 0 22px; flex-wrap: wrap; }
+  .card { border: 1px solid #ddd; border-radius: 8px; padding: 12px 16px; min-width: 110px; }
+  .card b { display: block; font-size: 18pt; }
+  .card span { color: #666; font-size: 9pt; text-transform: uppercase; letter-spacing: .04em; }
+  .ok b { color: #1b7f3a; }
+  .bad b { color: #c62828; }
+  .skip b { color: #f9a825; }
+  .tot b { color: #FB4E0B; }
+  table { width: 100%; border-collapse: collapse; font-size: 9pt; }
+  th, td { border-bottom: 1px solid #eee; padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: #f5f5f6; font-weight: 600; }
+  tr.failed td.st, tr.broken td.st { color: #c62828; font-weight: 600; }
+  tr.passed td.st { color: #1b7f3a; }
+  .mono { font-family: ui-monospace, Menlo, monospace; font-size: 8pt; color: #444; word-break: break-all; }
+  .note { margin-top: 18px; padding: 12px; background: #f8f8f8; border-left: 3px solid #FB4E0B; font-size: 9.5pt; color: #333; }
+  footer { margin-top: 20px; font-size: 8.5pt; color: #777; }
+</style>
+</head>
+<body>
+  <h1>Allure Test Report</h1>
+  <div class="sub">ExlAthena Careers · Vitest unit suite · Generated 2026-12-05 23:55</div>
+  <div class="cards">
+    <div class="card tot"><b>37</b><span>Total</span></div>
+    <div class="card ok"><b>37</b><span>Passed</span></div>
+    <div class="card bad"><b>0</b><span>Failed / Broken</span></div>
+    <div class="card skip"><b>0</b><span>Skipped</span></div>
+    <div class="card"><b>100%</b><span>Pass rate</span></div>
+  </div>
+  <p><strong>Integration:</strong> Allure is wired to the React/Next app’s <em>test pipeline</em> (Vitest + Playwright), not the candidate-facing UI.</p>
+  <h2 style="font-size:13pt;margin:18px 0 8px;">Test results</h2>
+  <table>
+    <thead><tr><th>Test</th><th>Full name</th><th>Status</th><th>Duration</th></tr></thead>
+    <tbody>
+      <tr class='passed'><td>rejects honeypot submissions</td><td class='mono'>exlathena-careers:app/api/applications/route.test.ts#POST /api/applications rejects honeypot submissions</td><td class='st'>passed</td><td>0.04s</td></tr><tr class='passed'><td>updates status and triggers push + email fallback</td><td class='mono'>exlathena-careers:lib/applications/status.test.ts#updateApplicationStatus updates status and triggers push + email fallback</td><td class='st'>passed</td><td>0.01s</td></tr><tr class='passed'><td>writes application + status + dedupe</td><td class='mono'>exlathena-careers:lib/applications/submit.test.ts#submitApplication local store writes application + status + dedupe</td><td class='st'>passed</td><td>0.01s</td></tr><tr class='passed'><td>formats US numbers</td><td class='mono'>exlathena-careers:lib/apply/phone.test.ts#toE164 formats US numbers</td><td class='st'>passed</td><td>0.00s</td></tr><tr class='passed'><td>rejects invalid</td><td class='mono'>exlathena-careers:lib/apply/phone.test.ts#toE164 rejects invalid</td><td class='st'>passed</td><td>—</td></tr><tr class='passed'><td>accepts embedded</td><td class='mono'>exlathena-careers:lib/chrome-mode.test.ts#chrome-mode accepts embedded</td><td class='st'>passed</td><td>—</td></tr><tr class='passed'><td>defaults to standalone</td><td class='mono'>exlathena-careers:lib/chrome-mode.test.ts#chrome-mode defaults to standalone</td><td class='st'>passed</td><td>0.00s</td></tr><tr class='passed'><td>treats unknown values as standalone</td><td class='mono'>exlathena-careers:lib/chrome-mode.test.ts#chrome-mode treats unknown values as standalone</td><td class='st'>passed</td><td>—</td></tr><tr class='passed'><td>keeps EXL primary orange #FB4E0B and Yantramanav</td><td class='mono'>exlathena-careers:lib/design/tokens-brand.test.ts#brand tokens fidelity keeps EXL primary orange #FB4E0B and Yantramanav</td><td class='st'>passed</td><td>0.00s</td></tr><tr class='passed'><td>filters by country</td><td class='mono'>exlathena-careers:lib/jobs/search.test.ts#job search filters by country</td><td class='st'>passed</td><td>0.00s</td></tr><tr class='passed'><td>formats helpers</td><td class='mono'>exlathena-careers:lib/jobs/search.test.ts#job search formats helpers</td><td class='st'>passed</td><td>—</td></tr><tr class='passed'><td>searches with fuse</td><td class='mono'>exlathena-careers:lib/jobs/search.test.ts#job search searches with fuse</td><td class='st'>passed</td><td>0.00s</td></tr><tr class='passed'><td>removes 410 gone subscriptions</td><td class='mono'>exlathena-careers:lib/push/sender.test.ts#sendPushToTopic removes 410 gone subscriptions</td><td class='st'>passed</td><td>0.00s</td></tr><tr class='passed'><td>sends to stored subscriptions and counts results</td><td class='mono'>exlathena-careers:lib/push/sender.test.ts#sendPushToTopic sends to stored subscriptions and counts results</td><td class='st'>passed</td><td>0.01s</td></tr><tr class='passed'><td>builds application topics</td><td class='mono'>exlathena-careers:lib/push/topics.test.ts#push topics builds application topics</td><td class='st'>passed</td><td>—</td></tr><tr class='passed'><td>builds job topics</td><td class='mono'>exlathena-careers:lib/push/topics.test.ts#push topics builds job topics</td><td class='st'>passed</td><td>0.00s</td></tr><tr class='passed'><td>parses job topics</td><td class='mono'>exlathena-careers:lib/push/topics.test.ts#push topics parses job topics</td><td class='st'>passed</td><td>—</td></tr><tr class='passed'><td>reads public/private/subject</td><td class='mono'>exlathena-careers:lib/push/vapid.test.ts#getVapidConfig reads public/private/subject</td><td class='st'>passed</td><td>—</td></tr><tr class='passed'><td>returns null when keys missing</td><td class='mono'>exlathena-careers:lib/push/vapid.test.ts#getVapidConfig returns null when keys missing</td><td class='st'>passed</td><td>0.00s</td></tr><tr class='passed'><td>accepts draft with AI opt-out</td><td class='mono'>exlathena-careers:lib/schemas/application.test.ts#application schemas accepts draft with AI opt-out</td><td class='st'>passed</td><td>0.00s</td></tr><tr class='passed'><td>rejects invalid email</td><td class='mono'>exlathena-careers:lib/schemas/application.test.ts#application schemas rejects invalid email</td><td class='st'>passed</td><td>—</td></tr><tr class='passed'><td>requires privacy consent and impersonation ack</td><td class='mono'>exlathena-careers:lib/schemas/application.test.ts#application schemas requires privacy consent and impersonation ack</td><td class='st'>passed</td><td>—</td></tr><tr class='passed'><td>submit schema requires full payload</td><td class='mono'>exlathena-careers:lib/schemas/application.test.ts#application schemas submit schema requires full payload</td><td class='st'>passed</td><td>—</td></tr><tr class='passed'><td>validates basics</td><td class='mono'>exlathena-careers:lib/schemas/application.test.ts#application schemas validates basics</td><td class='st'>passed</td><td>0.00s</td></tr><tr class='passed'><td>accepts matching cookie + header from allowlisted origin</td><td class='mono'>exlathena-careers:lib/security/csrf.test.ts#csrf accepts matching cookie + header from allowlisted origin</td><td class='st'>passed</td><td>0.00s</td></tr><tr class='passed'><td>mints and verifies tokens</td><td class='mono'>exlathena-careers:lib/security/csrf.test.ts#csrf mints and verifies tokens</td><td class='st'>passed</td><td>0.00s</td></tr><tr class='passed'><td>rejects mismatched header</td><td class='mono'>exlathena-careers:lib/security/csrf.test.ts#csrf rejects mismatched header</td><td class='st'>passed</td><td>—</td></tr><tr class='passed'><td>strips paths and control characters</td><td class='mono'>exlathena-careers:lib/security/filenames.test.ts#sanitizeFilename strips paths and control characters</td><td class='st'>passed</td><td>0.00s</td></tr><tr class='passed'><td>redacts sensitive keys and email-like values</td><td class='mono'>exlathena-careers:lib/security/log.test.ts#safeLog redacts sensitive keys and email-like values</td><td class='st'>passed</td><td>0.00s</td></tr><tr class='passed'><td>detects PDF magic bytes</td><td class='mono'>exlathena-careers:lib/security/magic.test.ts#sniffDocument detects PDF magic bytes</td><td class='st'>passed</td><td>0.00s</td></tr><tr class='passed'><td>detects ZIP/OOXML</td><td class='mono'>exlathena-careers:lib/security/magic.test.ts#sniffDocument detects ZIP/OOXML</td><td class='st'>passed</td><td>—</td></tr><tr class='passed'><td>rejects unknown</td><td class='mono'>exlathena-careers:lib/security/magic.test.ts#sniffDocument rejects unknown</td><td class='st'>passed</td><td>—</td></tr><tr class='passed'><td>allows up to the limit then blocks</td><td class='mono'>exlathena-careers:lib/security/rate-limit.test.ts#rateLimit allows up to the limit then blocks</td><td class='st'>passed</td><td>0.00s</td></tr><tr class='passed'><td>resets after the window</td><td class='mono'>exlathena-careers:lib/security/rate-limit.test.ts#rateLimit resets after the window</td><td class='st'>passed</td><td>—</td></tr><tr class='passed'><td>hashes stably</td><td class='mono'>exlathena-careers:lib/security/tokens.test.ts#tracking tokens hashes stably</td><td class='st'>passed</td><td>—</td></tr><tr class='passed'><td>mints and verifies</td><td class='mono'>exlathena-careers:lib/security/tokens.test.ts#tracking tokens mints and verifies</td><td class='st'>passed</td><td>0.00s</td></tr><tr class='passed'><td>requires allowed extensions</td><td class='mono'>exlathena-careers:lib/security/uploads.test.ts#upload meta validation requires allowed extensions</td><td class='st'>passed</td><td>0.00s</td></tr>
+    </tbody>
+  </table>
+  <div class="note">
+    <strong>For leadership:</strong> Run locally with <code>pnpm test:allure && pnpm allure:open</code>.
+    Docs: <code>docs/ALLURE.md</code>. Results are for QA/engineering visibility.
+  </div>
+  <footer>ExlAthena Careers · allure-vitest · confidential — internal use</footer>
+</body>
+</html>
