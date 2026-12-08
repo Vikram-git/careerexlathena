@@ -405,6 +405,24 @@ export function HeroKgStage() {
     };
 
     let labelFrame = 0;
+    const estimateHalf = (name: string) => ({
+      hw: Math.max(30, name.length * 4.35 + 14),
+      hh: 15,
+    });
+    const rectHit = (
+      x: number,
+      y: number,
+      hw: number,
+      hh: number,
+      box: { x: number; y: number; w: number; h: number },
+    ) =>
+      !(
+        x + hw < box.x ||
+        x - hw > box.x + box.w ||
+        y + hh < box.y ||
+        y - hh > box.y + box.h
+      );
+
     const projectLabels = (elapsed = 0) => {
       if (disposed || !width || !height) return;
       // Throttle React label updates — orbit math still runs every call
@@ -412,52 +430,94 @@ export function HeroKgStage() {
       if (labelFrame % 2 !== 0 && elapsed > 0.2) return;
 
       const cx = width * 0.52;
-      const cy = height * 0.45;
+      const cy = height * 0.46;
       const n = LABELS.length;
-      // Two concentric ellipses, equal spacing — never share an angle
-      const spin = reduceMotion ? 0 : elapsed * 0.22;
+      const spin = reduceMotion ? 0 : elapsed * 0.18;
+      const base = Math.min(width, height);
 
-      // Single shared spin + equal angular slots — rings never cross
+      // Keep chips clear of HUD (top-left) and NBA card (bottom-right)
+      const hudW = Math.min(170, width * 0.36);
+      const hudH = Math.min(292, height * 0.58);
+      const nbaW = Math.min(252, width * 0.52);
+      const nbaH = Math.min(200, height * 0.4);
+      const hudBox = { x: 2, y: 2, w: hudW + 10, h: hudH + 10 };
+      const nbaBox = {
+        x: width - nbaW - 10,
+        y: height - nbaH - 10,
+        w: nbaW + 8,
+        h: nbaH + 8,
+      };
+      const pad = 8;
+
       const placed = LABELS.map((lab, i) => {
         const angle = spin + (i / n) * Math.PI * 2;
-        // Alternate radius so neighbors sit on staggered orbits
         const outer = i % 2 === 1;
-        const rx = Math.min(width, height) * (outer ? 0.46 : 0.38);
-        const ry = Math.min(width, height) * (outer ? 0.39 : 0.32);
-        let x = cx + Math.cos(angle) * rx;
-        let y = cy + Math.sin(angle) * ry;
-
-        // Slide along the orbit away from HUD / NBA
-        let a = angle;
-        for (let k = 0; k < 10; k += 1) {
-          const inHud = x < width * 0.3 && y < height * 0.4;
-          const inNba = x > width * 0.6 && y > height * 0.64;
-          if (!inHud && !inNba) break;
-          a += inHud ? 0.2 : -0.2;
-          x = cx + Math.cos(a) * rx;
-          y = cy + Math.sin(a) * ry;
-        }
-
-        return { name: lab.name, hot: lab.hot, x, y, visible: true, angle: a, rx, ry };
+        const rx = base * (outer ? 0.44 : 0.36);
+        const ry = base * (outer ? 0.37 : 0.3);
+        const x = cx + Math.cos(angle) * rx;
+        const y = cy + Math.sin(angle) * ry;
+        const { hw, hh } = estimateHalf(lab.name);
+        const inBounds =
+          x - hw > pad &&
+          x + hw < width - pad &&
+          y - hh > pad &&
+          y + hh < height - pad;
+        const blocked =
+          rectHit(x, y, hw, hh, hudBox) || rectHit(x, y, hw, hh, nbaBox);
+        return {
+          name: lab.name,
+          hot: lab.hot,
+          x,
+          y,
+          visible: inBounds && !blocked,
+          hw,
+          hh,
+        };
       });
 
-      // Enforce minimum angular gap on the shared orbit order
-      placed.sort((a, b) => a.angle - b.angle);
-      const minGap = (Math.PI * 2) / n;
-      for (let iter = 0; iter < 6; iter += 1) {
+      // Separate any remaining visible neighbors that still collide in screen space
+      for (let iter = 0; iter < 4; iter += 1) {
         for (let i = 0; i < placed.length; i += 1) {
           const a = placed[i]!;
-          const b = placed[(i + 1) % placed.length]!;
-          let gap = b.angle - a.angle;
-          if (gap <= 0) gap += Math.PI * 2;
-          if (gap >= minGap * 0.92) continue;
-          const push = (minGap * 0.92 - gap) * 0.5;
-          a.angle -= push;
-          b.angle += push;
-          a.x = cx + Math.cos(a.angle) * a.rx;
-          a.y = cy + Math.sin(a.angle) * a.ry;
-          b.x = cx + Math.cos(b.angle) * b.rx;
-          b.y = cy + Math.sin(b.angle) * b.ry;
+          if (!a.visible) continue;
+          for (let j = i + 1; j < placed.length; j += 1) {
+            const b = placed[j]!;
+            if (!b.visible) continue;
+            const dx = b.x - a.x;
+            const dy = b.y - a.y;
+            const minX = a.hw + b.hw + 8;
+            const minY = a.hh + b.hh + 6;
+            const ox = minX - Math.abs(dx);
+            const oy = minY - Math.abs(dy);
+            if (ox <= 0 || oy <= 0) continue;
+            // Push along the weaker overlap axis
+            if (ox < oy) {
+              const push = (ox / 2) * (dx === 0 ? 1 : Math.sign(dx) || 1);
+              a.x -= push;
+              b.x += push;
+            } else {
+              const push = (oy / 2) * (dy === 0 ? 1 : Math.sign(dy) || 1);
+              a.y -= push;
+              b.y += push;
+            }
+          }
+        }
+      }
+
+      // Re-hide anything pushed into HUD / NBA / edges after separation
+      for (const p of placed) {
+        if (!p.visible) continue;
+        const inBounds =
+          p.x - p.hw > pad &&
+          p.x + p.hw < width - pad &&
+          p.y - p.hh > pad &&
+          p.y + p.hh < height - pad;
+        if (
+          !inBounds ||
+          rectHit(p.x, p.y, p.hw, p.hh, hudBox) ||
+          rectHit(p.x, p.y, p.hw, p.hh, nbaBox)
+        ) {
+          p.visible = false;
         }
       }
 

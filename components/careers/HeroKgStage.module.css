@@ -15,6 +15,8 @@
 
 .wrap {
   position: relative;
+  z-index: 2;
+  isolation: isolate;
   width: 100%;
   min-height: 460px;
   height: min(62vh, 540px);
@@ -22,9 +24,11 @@
   margin-left: auto;
   border-radius: 28px;
   overflow: hidden;
+  /* Opaque base so the site neural fabric never bleeds through the brain */
   background:
-    radial-gradient(circle at 50% 45%, rgba(27, 79, 130, 0.28), transparent 55%),
-    linear-gradient(160deg, #0a2540, #061828 70%);
+    radial-gradient(circle at 50% 45%, rgba(27, 79, 130, 0.35), transparent 55%),
+    linear-gradient(160deg, #0a2540 0%, #061828 72%);
+  background-color: #061828;
   border: 1px solid rgba(155, 184, 212, 0.22);
   box-shadow:
     0 40px 100px rgba(6, 24, 40, 0.45),
@@ -81,7 +85,6 @@
   text-align: center;
   z-index: 1;
   pointer-events: none;
-  mix-blend-mode: screen;
 }
 
 .caption small {

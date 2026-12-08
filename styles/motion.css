@@ -61,10 +61,10 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  /* Slightly stronger than marketing 0.55 so the plexus reads behind glass cards */
-  opacity: 0.72;
+  /* Stay behind glass / brain cards — fabric is atmosphere, not foreground */
+  opacity: 0.55;
   pointer-events: none;
-  z-index: 1;
+  z-index: 0;
 }
 
 /* —— 3D job-network scene —— */
