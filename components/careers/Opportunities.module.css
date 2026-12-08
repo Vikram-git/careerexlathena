@@ -1,13 +1,8 @@
 .section {
   position: relative;
   padding: 80px 0 72px;
-  background:
-    linear-gradient(
-      180deg,
-      rgba(245, 245, 246, 0.35) 0%,
-      rgba(255, 255, 255, 0.72) 40%,
-      rgba(237, 249, 253, 0.45) 100%
-    );
+  /* Opaque paper so job search + headings stay readable on dark ambient */
+  background: #f4f6f9;
   overflow: hidden;
 }
 
@@ -38,7 +33,7 @@
   font-weight: 300;
   line-height: 50px;
   letter-spacing: -0.4px;
-  color: var(--exl-ink);
+  color: #0a2540;
 }
 
 @media (max-width: 768px) {

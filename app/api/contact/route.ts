@@ -3,18 +3,30 @@ import { z } from "zod";
 import { submitDemoRequest } from "@/lib/contact/submit";
 import { guardMutatingApi } from "@/lib/security/api-guard";
 
+const INTEREST_LABELS = [
+  "Full platform overview",
+  "Demand planning",
+  "Inventory optimization",
+  "Decision intelligence",
+  "Master data",
+  "Discovery workshop",
+] as const;
+
+const INTEREST_KEYS: Record<string, (typeof INTEREST_LABELS)[number]> = {
+  platform: "Full platform overview",
+  demand: "Demand planning",
+  inventory: "Inventory optimization",
+  decisions: "Decision intelligence",
+  masterdata: "Master data",
+  workshop: "Discovery workshop",
+};
+
 const schema = z.object({
   name: z.string().trim().min(1).max(120),
   email: z.string().trim().email().max(254),
   company: z.string().trim().min(1).max(160),
-  interest: z.enum([
-    "Full platform overview",
-    "Demand planning",
-    "Inventory optimization",
-    "Decision intelligence",
-    "Master data",
-    "Discovery workshop",
-  ]),
+  interest: z.string().trim().min(1).max(80),
+  interestKey: z.string().trim().max(40).optional(),
   message: z.string().trim().max(5000).optional().default(""),
   website: z.string().optional(), // honeypot
 });
@@ -36,17 +48,26 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: true }); // bot
   }
 
-  const { website: _hp, ...data } = parsed.data;
-  void _hp;
+  const interest =
+    (parsed.data.interestKey && INTEREST_KEYS[parsed.data.interestKey]) ||
+    (INTEREST_LABELS.includes(
+      parsed.data.interest as (typeof INTEREST_LABELS)[number],
+    )
+      ? (parsed.data.interest as (typeof INTEREST_LABELS)[number])
+      : INTEREST_KEYS[parsed.data.interest]);
+
+  if (!interest) {
+    return NextResponse.json({ error: "Invalid interest" }, { status: 400 });
+  }
+
   const record = await submitDemoRequest({
-    name: data.name,
-    email: data.email,
-    company: data.company,
-    interest: data.interest,
-    message: data.message ?? "",
+    name: parsed.data.name,
+    email: parsed.data.email,
+    company: parsed.data.company,
+    interest,
+    message: parsed.data.message ?? "",
   });
 
-  // Email is best-effort; local mode skips SES/Resend
   if (process.env.RESEND_API_KEY && process.env.NOTIFY_EMAIL) {
     await fetch("https://api.resend.com/emails", {
       method: "POST",
@@ -57,8 +78,8 @@ export async function POST(req: Request) {
       body: JSON.stringify({
         from: process.env.CAREERS_FROM_EMAIL ?? "careers@exlathena.com",
         to: [process.env.NOTIFY_EMAIL],
-        subject: `Demo request: ${data.company}`,
-        text: `${data.name} <${data.email}>\n${data.interest}\n\n${data.message}`,
+        subject: `Demo request: ${parsed.data.company}`,
+        text: `${parsed.data.name} <${parsed.data.email}>\n${interest}\n\n${parsed.data.message}`,
       }),
     }).catch(() => undefined);
   }

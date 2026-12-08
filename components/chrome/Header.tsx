@@ -1,14 +1,14 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useState, type MouseEvent } from "react";
+import { BrandLogo } from "./BrandLogo";
 import styles from "./Header.module.css";
 
 const PRIMARY_NAV = [
-  { href: "https://www.exlathena.com/", label: "Product" },
+  { href: "/", label: "Product", internal: true },
+  { href: "/blog", label: "Blog", internal: true },
   { href: "https://www.exlathena.com/integrations", label: "Integrations" },
-  { href: "https://www.exlathena.com/#white-papers", label: "Resources" },
   { href: "/contact", label: "Contact", internal: true },
 ] as const;
 
@@ -59,19 +59,8 @@ export function Header() {
       <header className={styles.header}>
         <div className={styles.navbar}>
           <div className={styles.inner}>
-            <Link
-              href="https://www.exlathena.com/"
-              className={styles.brand}
-              aria-label="ExlAthena home"
-            >
-              <Image
-                src="/brand/exlathena-logo-dark.png"
-                alt="ExlAthena"
-                width={250}
-                height={37}
-                className={styles.logo}
-                priority
-              />
+            <Link href="/" className={styles.brand} aria-label="ExlAthena home">
+              <BrandLogo className={styles.logo} onDark priority />
             </Link>
 
             <nav className={styles.nav} aria-label="Primary">

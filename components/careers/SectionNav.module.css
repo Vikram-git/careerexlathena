@@ -2,7 +2,7 @@
   position: sticky;
   top: var(--exl-header-height);
   z-index: 40;
-  background: rgba(255, 255, 255, 0.98);
+  background: #ffffff;
   border-bottom: 1px solid rgba(213, 215, 217, 0.9);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -46,7 +46,7 @@
   line-height: 16px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--exl-nav-muted);
+  color: #5b6b7c !important;
   border-bottom: 2px solid transparent;
   white-space: nowrap;
   scroll-snap-align: center;
@@ -57,12 +57,12 @@
 }
 
 .link:hover {
-  color: var(--exl-primary);
+  color: #0a2540 !important;
 }
 
 .linkActive {
-  color: var(--exl-primary);
-  border-bottom-color: var(--exl-primary);
+  color: #0a2540 !important;
+  border-bottom-color: #0a2540;
 }
 
 .labelShort {

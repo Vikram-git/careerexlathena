@@ -11,23 +11,60 @@
   inset: 0;
   z-index: 0;
   overflow: hidden;
+  /* Exact hero atmosphere from www.exlathena.com */
   background:
     radial-gradient(
-      1200px 600px at 12% -10%,
-      rgba(251, 78, 11, 0.07),
+      ellipse 65% 75% at 92% 4%,
+      rgba(184, 78, 160, 0.8),
+      transparent 62%
+    ),
+    radial-gradient(
+      ellipse 45% 55% at 4% 100%,
+      rgba(150, 64, 160, 0.38),
       transparent 60%
     ),
     radial-gradient(
-      900px 500px at 88% 8%,
-      rgba(237, 249, 253, 0.9),
-      transparent 55%
+      ellipse 55% 50% at 70% 45%,
+      rgba(155, 184, 212, 0.12),
+      transparent 60%
     ),
-    linear-gradient(
-      180deg,
-      var(--exl-white) 0%,
-      var(--exl-neutral) 48%,
-      var(--exl-white) 100%
-    );
+    radial-gradient(
+      ellipse 35% 30% at 20% 80%,
+      rgba(255, 255, 255, 0.04),
+      transparent 50%
+    ),
+    #061828;
+}
+
+.exlc-ambient-swirl {
+  position: absolute;
+  inset: -20%;
+  background: conic-gradient(
+    from 120deg at 70% 40%,
+    transparent,
+    rgba(27, 79, 130, 0.08),
+    transparent 40%
+  );
+  animation: exlc-swirl 18s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes exlc-swirl {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.exlc-neural-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  /* Slightly stronger than marketing 0.55 so the plexus reads behind glass cards */
+  opacity: 0.72;
+  pointer-events: none;
+  z-index: 1;
 }
 
 /* —— 3D job-network scene —— */
@@ -437,13 +474,20 @@ body.exlc-page-enter main {
     display: none !important;
   }
 
+  /* Keep dark neural hero on mobile — matches exlathena.com */
   .exlc-ambient {
-    background: linear-gradient(
-      180deg,
-      var(--exl-white) 0%,
-      var(--exl-neutral) 55%,
-      var(--exl-white) 100%
-    );
+    background:
+      radial-gradient(
+        ellipse 65% 75% at 92% 4%,
+        rgba(184, 78, 160, 0.8),
+        transparent 62%
+      ),
+      radial-gradient(
+        ellipse 45% 55% at 4% 100%,
+        rgba(150, 64, 160, 0.38),
+        transparent 60%
+      ),
+      #061828;
   }
 }
 
@@ -462,10 +506,16 @@ body.exlc-page-enter main {
   .exlc-scroll-progress,
   .exlc-ambient-orb,
   .exlc-ambient-grid,
+  .exlc-ambient-swirl,
   .exlc-scene3d-stage,
   .exlc-scene3d-card,
   .exlc-scene3d-ring {
     animation: none !important;
+  }
+
+  .exlc-neural-canvas,
+  .exlc-ambient-swirl {
+    display: none !important;
   }
 
   .exlc-ambient-orb {

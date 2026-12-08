@@ -10,16 +10,22 @@
 
 .navbar {
   height: 100%;
-  background: rgba(255, 255, 255, 0.92);
+  /* Transparent over dark neural hero — matches exlathena.com */
+  background: linear-gradient(
+    180deg,
+    rgba(6, 24, 40, 0.55),
+    rgba(6, 24, 40, 0.12) 70%,
+    transparent
+  );
   border-bottom: 1px solid transparent;
-  backdrop-filter: blur(12px);
+  backdrop-filter: blur(8px);
   transition: box-shadow 0.3s ease, border-color 0.3s ease, background 0.3s ease;
 }
 
 :global(.exlc-header-scrolled) .navbar {
-  border-bottom-color: rgba(213, 215, 217, 0.95);
-  background: rgba(255, 255, 255, 0.96);
-  box-shadow: 0 10px 28px rgba(46, 54, 67, 0.07);
+  border-bottom-color: rgba(155, 184, 212, 0.18);
+  background: rgba(6, 24, 40, 0.88);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
 }
 
 .inner {
@@ -45,6 +51,8 @@
   width: auto;
   max-width: min(160px, 42vw);
   object-fit: contain;
+  /* Keep light lockup crisp on dark neural hero */
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45));
 }
 
 @media (min-width: 480px) {
@@ -73,7 +81,7 @@
   line-height: 15px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--exl-ink);
+  color: rgba(255, 255, 255, 0.88) !important;
   background: none;
   border: 0;
   padding: 0;
@@ -82,7 +90,7 @@
 
 .navLink:hover,
 .navLinkActive {
-  color: var(--exl-primary);
+  color: #fff !important;
 }
 
 .utils {
@@ -105,10 +113,11 @@
   justify-content: center;
   width: 44px;
   height: 44px;
-  border: 1px solid var(--exl-soft);
-  background: var(--exl-white);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.06);
   cursor: pointer;
   flex-shrink: 0;
+  border-radius: 12px;
 }
 
 @media (min-width: 768px) {
@@ -122,7 +131,7 @@
   position: relative;
   width: 18px;
   height: 2px;
-  background: var(--exl-ink);
+  background: #fff;
   transition: background 0.2s ease;
 }
 
@@ -135,7 +144,7 @@
   left: 0;
   width: 18px;
   height: 2px;
-  background: var(--exl-ink);
+  background: #fff;
   transition: transform 0.2s ease, top 0.2s ease;
 }
 
@@ -167,9 +176,9 @@
   left: 0;
   right: 0;
   z-index: 2;
-  background: rgba(255, 255, 255, 0.98);
-  border-bottom: 1px solid var(--exl-soft);
-  box-shadow: 0 16px 32px rgba(46, 54, 67, 0.12);
+  background: rgba(6, 24, 40, 0.96);
+  border-bottom: 1px solid rgba(155, 184, 212, 0.2);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.35);
   transform: translateY(-8px);
   opacity: 0;
   pointer-events: none;
@@ -197,12 +206,12 @@
   font-weight: 500;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--exl-ink);
-  border-bottom: 1px solid rgba(213, 215, 217, 0.55);
+  color: rgba(255, 255, 255, 0.9);
+  border-bottom: 1px solid rgba(155, 184, 212, 0.18);
 }
 
 .drawerLink:hover {
-  color: var(--exl-primary);
+  color: #fff;
 }
 
 .drawerCta {
@@ -212,20 +221,20 @@
   margin-top: 12px;
   min-height: 44px;
   padding: 0 18px;
-  border: 1px solid var(--exl-primary);
+  border: 1px solid #fff;
   border-radius: 999px;
-  color: var(--exl-primary);
+  color: #0a2540;
   font-family: var(--exl-font-sans);
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  background: transparent;
+  background: #fff;
 }
 
 .drawerCta:hover {
-  color: var(--exl-white);
-  background: var(--exl-primary);
+  color: #0a2540;
+  background: #e8eef5;
 }
 
 .backdrop {
@@ -234,7 +243,7 @@
   top: var(--exl-header-height);
   z-index: 1;
   border: 0;
-  background: rgba(46, 54, 67, 0.35);
+  background: rgba(0, 0, 0, 0.45);
   cursor: pointer;
 }
 
@@ -252,12 +261,12 @@
   line-height: 18px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--exl-nav-muted);
+  color: rgba(255, 255, 255, 0.88) !important;
 }
 
 .utilLink:hover,
 .utilLinkActive {
-  color: var(--exl-primary);
+  color: #fff !important;
 }
 
 .cta {
@@ -266,22 +275,22 @@
   justify-content: center;
   min-height: 36px;
   padding: 8px 18px;
-  border: 1px solid var(--exl-primary);
+  border: 1px solid #fff;
   border-radius: 999px;
-  color: var(--exl-primary);
+  color: #0a2540 !important;
   font-family: var(--exl-font-sans);
   font-size: 12.5px;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  background: transparent;
+  background: #fff;
   transition: var(--exl-transition-btn);
 }
 
 .cta:hover {
-  color: var(--exl-white);
-  background: var(--exl-primary);
-  border-color: var(--exl-primary);
+  color: #0a2540 !important;
+  background: #e8eef5;
+  border-color: #fff;
 }
 
 .spacer {

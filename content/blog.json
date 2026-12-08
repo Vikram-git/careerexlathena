@@ -1,0 +1,57 @@
+{
+  "hero": {
+    "eyebrow": "Resources",
+    "title": "Blog & insight",
+    "lead": "Decision intelligence for manufacturing and supply chain — from knowledge graphs to next-best action."
+  },
+  "posts": [
+    {
+      "slug": "knowledge-graph-vs-batch-aps",
+      "title": "Why a live knowledge graph beats batch APS",
+      "date": "2026-03-12",
+      "category": "Architecture",
+      "excerpt": "Traditional advanced planning re-plans against a copy of the data. ExlAthena runs on a living graph of orders, BOM, routing, assets, and lanes.",
+      "body": [
+        "Batch APS systems excel at overnight optimization, but they struggle when a lane delay, MES outage, or supplier shortfall lands mid-shift. By the time the next plan cycle runs, OTIF risk has already compounded.",
+        "A live knowledge graph keeps SKU, plant, supplier, asset, and lane entities linked with constraints and causality. When a signal arrives, impact analysis can traverse the same model planners already trust.",
+        "ExlAthena pairs that graph with explainable next-best actions — expedite, resequence, reallocate, open a work order — so humans stay in the loop while the network stays synchronized."
+      ]
+    },
+    {
+      "slug": "explainable-next-best-action",
+      "title": "Explainable next-best action for planners",
+      "date": "2026-02-18",
+      "category": "Product",
+      "excerpt": "Every recommendation should cite the signals, model, and threshold behind it — ready for audit, not a black box.",
+      "body": [
+        "Planners will not approve what they cannot defend. That is why ExlAthena treats explainability as a product surface, not a research footnote.",
+        "Each next-best action shows the exception cluster, capacity or cover impact, and the confidence band. Approvals write back through governed paths so the next pass measures change.",
+        "The same pattern spans demand spikes, production resequence, inventory expedite, fleet re-routes, and PdM work orders — one operating picture from plant floor to ocean lane."
+      ]
+    },
+    {
+      "slug": "gis-eta-risk-in-the-plan",
+      "title": "Putting GIS ETA risk inside the plan",
+      "date": "2026-01-29",
+      "category": "Operations",
+      "excerpt": "Ships, fleets, plants, and DCs on one geospatial fabric — ETA risk tied back to demand, inventory, and the control tower.",
+      "body": [
+        "Spatial exceptions are often orphan alerts: a delayed vessel, a geofence breach, a congested lane. Without a shared constraint set, planners cannot score trade-offs against cover and capacity.",
+        "ExlAthena GIS live tracking places AIS and GPS feeds on the same knowledge graph as orders and inventory. ETA risk becomes a first-class signal for promise dates and expedite decisions.",
+        "Control-tower views then surface next-best actions with inventory buffer context — so a fourteen-hour delay does not become a silent fill-rate miss."
+      ]
+    },
+    {
+      "slug": "hiring-for-the-supply-chain-brain",
+      "title": "Hiring for the supply chain brain",
+      "date": "2025-12-08",
+      "category": "Careers",
+      "excerpt": "We hire graph engineers, planners-turned-PMs, and full-stack builders across Kuala Lumpur, Chennai, and Mumbai.",
+      "body": [
+        "Building decision intelligence is a craft problem: ontology design, causal edges, human-in-the-loop UX, and write-back governance.",
+        "Our hubs in Kuala Lumpur, Chennai, and Mumbai ship together on one product — demand, production, inventory, GIS, and PdM on the same graph.",
+        "If you want ownership of a living model instead of another orphan dashboard, browse open roles and apply."
+      ]
+    }
+  ]
+}

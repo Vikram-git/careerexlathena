@@ -43,8 +43,8 @@
 
 body.exlc-body {
   font-family: var(--exa-font-body);
-  background: var(--exa-paper-2);
-  color: var(--exa-ink);
+  background: #061828;
+  color: #e8eef5;
 }
 
 h1,

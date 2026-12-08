@@ -8,11 +8,11 @@
   margin: 0 0 8px;
   font-family: var(--exl-font-sans);
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 16px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--exl-label-muted);
+  color: #5b6b7c;
 }
 
 .heading {
@@ -27,16 +27,14 @@
 
 .section {
   padding: 72px 0;
-  background: rgba(255, 255, 255, 0.4);
+  background: #ffffff;
+  color: #0a2540;
 }
 
 .sectionAlt {
   padding: 72px 0;
-  background: linear-gradient(
-    180deg,
-    rgba(245, 245, 246, 0.85),
-    rgba(237, 249, 253, 0.55)
-  );
+  background: #f4f6f9;
+  color: #0a2540;
 }
 
 @media (max-width: 768px) {

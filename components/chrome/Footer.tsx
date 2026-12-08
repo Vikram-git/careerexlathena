@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import careers from "@/content/careers.json";
+import { BrandLogo } from "./BrandLogo";
 import styles from "./Footer.module.css";
 
 const HUBS = [
@@ -10,6 +10,8 @@ const HUBS = [
 ] as const;
 
 const FOOTER_LINKS = [
+  { href: "/", label: "Home" },
+  { href: "/blog", label: "Blog" },
   { href: "/careers#opportunities", label: "Open roles" },
   { href: "/careers/alerts", label: "Job alerts" },
   { href: "/contact", label: "Request demo" },
@@ -39,13 +41,9 @@ export function Footer() {
       <div className={styles.inner}>
         <div className={styles.top}>
           <div className={styles.brandBlock}>
-            <Image
-              src="/brand/exlathena-logo.png"
-              alt="ExlAthena"
-              width={250}
-              height={37}
-              className={styles.logo}
-            />
+            <Link href="/" className={styles.brandLink} aria-label="ExlAthena home">
+              <BrandLogo className={styles.logo} onDark priority={false} />
+            </Link>
             <p className={styles.tagline}>
               AI decision engine for manufacturing &amp; supply chain — demand,
               production, inventory, and live tracking on one knowledge graph.

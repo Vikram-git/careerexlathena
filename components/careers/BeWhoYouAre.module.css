@@ -1,6 +1,7 @@
 .section {
   padding: 64px 0;
-  background: var(--exl-neutral);
+  background: #f4f6f9;
+  color: #0a2540;
 }
 
 .slide {

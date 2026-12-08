@@ -1,0 +1,33 @@
+{
+  "hero": {
+    "kicker": "Supply Chain Brain · Live",
+    "brand": "ExlAthena",
+    "title": "Supply chain & manufacturing decision intelligence",
+    "copy": "Demand planning. Production planning. Inventory optimization. GIS live tracking. Then ship, fleet, physical AI, and predictive maintenance on one knowledge graph.",
+    "primaryCta": { "label": "Request a demo", "href": "/contact" },
+    "secondaryCta": { "label": "See open roles", "href": "/careers#opportunities" }
+  },
+  "pillars": [
+    {
+      "eyebrow": "01",
+      "title": "Live knowledge graph",
+      "body": "Orders, BOM, routing, capacity, suppliers, and assets stay one connected object — not a monthly extract."
+    },
+    {
+      "eyebrow": "02",
+      "title": "Explainable next-best action",
+      "body": "Every recommendation cites signals, model, and threshold — planners approve before write-back."
+    },
+    {
+      "eyebrow": "03",
+      "title": "Plant to ocean lane",
+      "body": "Demand, MPS/MRP, multi-echelon inventory, GIS tracking, and PdM share the same constraint set."
+    }
+  ],
+  "cta": {
+    "title": "See the brain on your fabric.",
+    "body": "Map orders, BOM, routing, MES, assets, and suppliers into the knowledge graph — then hire the people who will ship it.",
+    "primary": { "label": "Request enterprise demo", "href": "/contact" },
+    "secondary": { "label": "Browse careers", "href": "/careers" }
+  }
+}

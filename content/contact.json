@@ -1,0 +1,68 @@
+{
+  "meta": {
+    "title": "Request a Supply Chain & Manufacturing AI Demo",
+    "description": "Book an ExlAthena demo or discovery workshop for supply chain and manufacturing decision intelligence."
+  },
+  "hero": {
+    "eyebrow": "Contact",
+    "title": "Request a demo",
+    "lead": "Tell us about your planning stack. We’ll map which objects should feed the pipeline and which module proves value first."
+  },
+  "interests": [
+    { "value": "platform", "label": "Full platform overview" },
+    { "value": "demand", "label": "Demand planning" },
+    { "value": "inventory", "label": "Inventory optimization" },
+    { "value": "decisions", "label": "Decision intelligence" },
+    { "value": "masterdata", "label": "Master data" },
+    { "value": "workshop", "label": "Discovery workshop" }
+  ],
+  "formNote": "Submissions go to info@exlathena.com. Requests are stored securely and forwarded to the company inbox.",
+  "direct": {
+    "email": "info@exlathena.com",
+    "linkedin": "https://www.linkedin.com/company/exlathena/",
+    "login": "/login",
+    "malaysiaPhone": "+60 12-405 2005",
+    "malaysiaTel": "tel:+60124052005",
+    "indiaPhone": "+91 94883 15816",
+    "indiaTel": "tel:+919488315816"
+  },
+  "locations": [
+    {
+      "city": "Kuala Lumpur",
+      "country": "Malaysia",
+      "lines": [
+        "Unit 21-01, Level 21, Mercu Aspire KL Eco City,",
+        "No.3 Jalan Bangsar, 59200,",
+        "W.P. Kuala Lumpur, Malaysia."
+      ],
+      "phone": "+60 12-405 2005",
+      "tel": "tel:+60124052005",
+      "maps": "https://maps.google.com/?q=Mercu+Aspire+KL+Eco+City+Jalan+Bangsar"
+    },
+    { "city": "Chennai", "country": "India" },
+    { "city": "Mumbai", "country": "India" }
+  ],
+  "expect": "A discovery workshop maps your live objects — orders, BOM, routing, MES, suppliers — to L1→L5, then picks a first module.",
+  "faq": {
+    "eyebrow": "Answers",
+    "title": "Supply chain and manufacturing questions, answered",
+    "items": [
+      {
+        "q": "What happens in an ExlAthena demo?",
+        "a": "A demo walks the supply chain brain end to end: demand signal, constrained plan, inventory cover, GIS lane risk, asset health and the approval step that turns a recommendation into an executed decision."
+      },
+      {
+        "q": "What is a discovery workshop?",
+        "a": "A discovery workshop maps your orders, BOM, routing, MES, supplier and asset data to the knowledge graph, identifies the first decision loop worth automating, and sizes the integration honestly before any commitment."
+      },
+      {
+        "q": "How quickly can we start?",
+        "a": "Most engagements begin with a scoping conversation within days, followed by a workshop against real extracts from your ERP and MES."
+      },
+      {
+        "q": "How do I reach ExlAthena directly?",
+        "a": "Email info@exlathena.com or call +60 12-405 2005 in Malaysia or +91 94883 15816 in India. ExlAthena works from Kuala Lumpur, Chennai and Mumbai."
+      }
+    ]
+  }
+}
