@@ -83,6 +83,11 @@ export function ApplyWizard({
   const [honeypot, setHoneypot] = useState("");
   const [turnstileToken, setTurnstileToken] = useState("");
   const [fillingDemo, setFillingDemo] = useState(false);
+  const [sessionUser, setSessionUser] = useState<{
+    name?: string;
+    email: string;
+  } | null>(null);
+  const [easyReady, setEasyReady] = useState(false);
 
   useEffect(() => {
     const existing = loadDraft(job.slug);
@@ -101,6 +106,72 @@ export function ApplyWizard({
     }
     setHydrated(true);
   }, [job.id, job.slug, job.title]);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    void fetch("/api/auth/me")
+      .then((r) => (r.ok ? r.json() : null))
+      .then(
+        (
+          data: {
+            user?: { name?: string; email: string } | null;
+            profile?: {
+              phone?: string;
+              location?: string;
+              skills?: string[];
+              linkedin?: string;
+              github?: string;
+              portfolio?: string;
+            };
+          } | null,
+        ) => {
+          if (!data?.user) return;
+          setSessionUser(data.user);
+          const nameParts = (data.user.name ?? "").trim().split(/\s+/);
+          const firstName = nameParts[0] ?? "";
+          const lastName = nameParts.slice(1).join(" ");
+          setDraft((prev) => {
+            const hasContent =
+              Boolean(prev.basics?.firstName) ||
+              Boolean(prev.basics?.email) ||
+              Boolean(prev.basics?.mobileNational);
+            if (hasContent) {
+              setEasyReady(true);
+              return prev;
+            }
+            setEasyReady(true);
+            return {
+              ...prev,
+              basics: {
+                ...prev.basics,
+                firstName: firstName || prev.basics?.firstName || "",
+                lastName: lastName || prev.basics?.lastName || "",
+                email: data.user!.email,
+                currentLocation:
+                  data.profile?.location || prev.basics?.currentLocation || "",
+                mobileNational:
+                  data.profile?.phone?.replace(/\D/g, "").slice(-10) ||
+                  prev.basics?.mobileNational ||
+                  "",
+                mobileCountry: prev.basics?.mobileCountry || "IN",
+              },
+              skills: {
+                ...prev.skills,
+                skills: data.profile?.skills?.length
+                  ? data.profile.skills
+                  : prev.skills?.skills || [],
+                linkedinUrl:
+                  data.profile?.linkedin || prev.skills?.linkedinUrl || "",
+                githubUrl: data.profile?.github || prev.skills?.githubUrl || "",
+                portfolioUrl:
+                  data.profile?.portfolio || prev.skills?.portfolioUrl || "",
+              },
+            };
+          });
+        },
+      )
+      .catch(() => undefined);
+  }, [hydrated]);
 
   useEffect(() => {
     if (!hydrated) return;
@@ -391,6 +462,35 @@ export function ApplyWizard({
       <p className={styles.jobMeta}>
         {job.department} · {job.location}, {job.country}
       </p>
+      {sessionUser ? (
+        <div className={styles.demoBar}>
+          <button
+            type="button"
+            className={styles.btnGhost}
+            disabled={!easyReady || submitting}
+            onClick={() => {
+              setParseNote(
+                "Easy Apply: profile fields loaded. Attach your resume, review steps, and submit.",
+              );
+              patch((d) => ({ ...d, step: 1 }));
+            }}
+          >
+            Easy Apply ({sessionUser.email})
+          </button>
+          <span className={styles.demoHint}>
+            Prefills from your saved dashboard profile
+          </span>
+        </div>
+      ) : (
+        <div className={styles.demoBar}>
+          <Link href={`/login?next=/careers/jobs/${job.slug}/apply`} className={styles.btnGhost}>
+            Log in for Easy Apply
+          </Link>
+          <span className={styles.demoHint}>
+            Save your profile once and apply faster next time
+          </span>
+        </div>
+      )}
       {process.env.NODE_ENV !== "production" ? (
         <div className={styles.demoBar}>
           <button

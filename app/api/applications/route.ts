@@ -4,6 +4,7 @@ import {
   ApplicationValidationError,
   submitApplication,
 } from "@/lib/applications/submit";
+import { getSession } from "@/lib/auth/session";
 import { guardMutatingApi } from "@/lib/security/api-guard";
 import { clientIp } from "@/lib/security/rate-limit";
 import { safeLog } from "@/lib/security/log";
@@ -38,7 +39,10 @@ export async function POST(req: Request) {
     void _c;
     void _t;
 
-    const result = await submitApplication(payload);
+    const session = await getSession();
+    const result = await submitApplication(payload, {
+      userId: session?.userId ?? null,
+    });
     return NextResponse.json(
       {
         applicationId: result.applicationId,

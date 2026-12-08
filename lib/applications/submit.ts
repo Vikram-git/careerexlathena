@@ -121,7 +121,10 @@ function collectUploads(payload: ApplicationSubmit): LocalFileMeta[] {
   return files;
 }
 
-export async function submitApplication(raw: unknown): Promise<{
+export async function submitApplication(
+  raw: unknown,
+  opts?: { userId?: string | null },
+): Promise<{
   applicationId: string;
   trackingToken: string;
 }> {
@@ -261,6 +264,60 @@ export async function submitApplication(raw: unknown): Promise<{
     }),
     "application/json",
   );
+
+  if (opts?.userId) {
+    await store.putPrivate(
+      `indexes/user/${opts.userId}/${applicationId}.json`,
+      JSON.stringify({
+        applicationId,
+        jobId: payload.jobId,
+        jobSlug: payload.jobSlug,
+        createdAt: now.toISOString(),
+        prefix,
+      }),
+      "application/json",
+    );
+  }
+  await store.putPrivate(
+    `indexes/job/${payload.jobId}/${applicationId}.json`,
+    JSON.stringify({
+      applicationId,
+      userId: opts?.userId ?? null,
+      createdAt: now.toISOString(),
+      prefix,
+    }),
+    "application/json",
+  );
+
+  // Outbox → company webhook (best-effort; never blocks success)
+  try {
+    const { enqueueOutbox } = await import("@/lib/outbox/queue");
+    let resumeUrl: string | undefined;
+    const resumeFile = movedFiles.find((f) => f.kind === "resume");
+    if (resumeFile) {
+      resumeUrl = await store
+        .getPresignedGetUrl(resumeFile.key, 60 * 60 * 24 * 7)
+        .catch(() => undefined);
+    }
+    await enqueueOutbox({
+      id: applicationId,
+      type: "job_application",
+      submittedAt: now.toISOString(),
+      source: "careers-site",
+      data: {
+        applicationId,
+        jobId: payload.jobId,
+        jobSlug: payload.jobSlug,
+        jobTitle: applicationRecord.jobTitle,
+        candidate: applicationRecord.candidate,
+        skills: payload.skills,
+        resumeUrl,
+        userId: opts?.userId ?? null,
+      },
+    });
+  } catch {
+    /* never fail submit on outbox */
+  }
 
   // SES confirmation — best-effort; local mode skips
   await sendConfirmationEmail(payload.basics.email, applicationId).catch(
