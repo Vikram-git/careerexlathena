@@ -39,7 +39,6 @@ export function buildDemoDraft(
   resume: LocalFileMeta,
   aiOptOut = false,
 ): ApplicationDraft {
-  const stamp = Date.now().toString(36);
   const answers = (job.screeningQuestions ?? []).map((q) => {
     if (q.type === "yesno") {
       return { questionId: q.id, value: true };
@@ -73,7 +72,7 @@ export function buildDemoDraft(
       resume,
       firstName: "Ada",
       lastName: "Lovelace",
-      email: `demo.ada.${stamp}@example.com`,
+      email: "vikramvictor005@gmail.com",
       mobileCountry: "IN",
       mobileNational: "9876543210",
       mobileE164: "+919876543210",

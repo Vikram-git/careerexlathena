@@ -319,35 +319,35 @@ export async function submitApplication(
     /* never fail submit on outbox */
   }
 
-  // SES confirmation — best-effort; local mode skips
-  await sendConfirmationEmail(payload.basics.email, applicationId).catch(
-    () => undefined,
-  );
+  // Candidate thank-you + company/HR notify — best-effort; never block submit
+  try {
+    const {
+      sendCandidateThankYouEmail,
+      sendCompanyApplicationEmail,
+    } = await import("@/lib/applications/notify-emails");
+    const emailInput = {
+      applicationId,
+      jobTitle: applicationRecord.jobTitle,
+      jobSlug: payload.jobSlug,
+      candidate: {
+        firstName: payload.basics.firstName,
+        lastName: payload.basics.lastName,
+        email: payload.basics.email,
+        mobileE164: payload.basics.mobileE164,
+        currentLocation: payload.basics.currentLocation,
+      },
+      skills: payload.skills?.skills,
+      trackingToken: token,
+    };
+    await Promise.all([
+      sendCandidateThankYouEmail(emailInput),
+      sendCompanyApplicationEmail(emailInput),
+    ]);
+  } catch {
+    /* never fail submit on email */
+  }
 
   return { applicationId, trackingToken: token };
-}
-
-async function sendConfirmationEmail(email: string, applicationId: string) {
-  const from = process.env.CAREERS_FROM_EMAIL;
-  if (!from || process.env.CAREERS_STORAGE_MODE !== "s3") return;
-  const { SESClient, SendEmailCommand } = await import("@aws-sdk/client-ses");
-  const client = new SESClient({
-    region: process.env.AWS_REGION ?? "us-east-1",
-  });
-  await client.send(
-    new SendEmailCommand({
-      Source: from,
-      Destination: { ToAddresses: [email] },
-      Message: {
-        Subject: { Data: `ExlAthena application received (${applicationId})` },
-        Body: {
-          Text: {
-            Data: `We received your application (${applicationId}). You can track status with your secure link.`,
-          },
-        },
-      },
-    }),
-  );
 }
 
 export async function findApplicationById(applicationId: string): Promise<{

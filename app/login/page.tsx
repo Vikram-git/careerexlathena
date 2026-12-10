@@ -1,12 +1,20 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Suspense, useState } from "react";
 import styles from "@/components/auth/AuthForm.module.css";
 
-export default function LoginPage() {
+function safeNextPath(raw: string | null): string | null {
+  if (!raw) return null;
+  if (!raw.startsWith("/") || raw.startsWith("//")) return null;
+  return raw;
+}
+
+function LoginForm() {
   const router = useRouter();
+  const search = useSearchParams();
+  const nextPath = safeNextPath(search.get("next"));
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -25,6 +33,10 @@ export default function LoginPage() {
       const json = (await res.json()) as { error?: string; user?: { role?: string } };
       if (!res.ok) {
         setError(json.error ?? "Login failed");
+        return;
+      }
+      if (nextPath) {
+        router.push(nextPath);
         return;
       }
       if (json.user?.role === "admin" || json.user?.role === "recruiter") {
@@ -83,5 +95,20 @@ export default function LoginPage() {
         <Link href="/forgot-password">Forgot password</Link>
       </p>
     </div>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className={styles.shell}>
+          <h1 className={styles.title}>Log in</h1>
+          <p className={styles.sub}>Loading…</p>
+        </div>
+      }
+    >
+      <LoginForm />
+    </Suspense>
   );
 }

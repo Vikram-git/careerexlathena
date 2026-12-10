@@ -6,7 +6,17 @@ const storageEnvSchema = z.object({
   CAREERS_PUBLIC_BUCKET: z.string().optional(),
   CAREERS_PRIVATE_BUCKET: z.string().optional(),
   CAREERS_CLOUDFRONT_DISTRIBUTION_ID: z.string().optional(),
-  CAREERS_FROM_EMAIL: z.string().email().optional(),
+  // Plain address or "Name <addr@domain>" — validated loosely so display names don't break storage boot
+  CAREERS_FROM_EMAIL: z
+    .string()
+    .optional()
+    .refine(
+      (v) =>
+        !v ||
+        z.string().email().safeParse(v).success ||
+        /<[^>]+@[^>]+>/.test(v),
+      { message: "Invalid CAREERS_FROM_EMAIL" },
+    ),
   NEXT_PUBLIC_SITE_ORIGIN: z.string().optional(),
   APPLICATION_RETENTION_MONTHS: z.coerce.number().int().min(1).default(24),
   BLOB_READ_WRITE_TOKEN: z.string().optional(),
