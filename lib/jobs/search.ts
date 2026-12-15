@@ -1,8 +1,6 @@
 import Fuse from "fuse.js";
 import type { JobFilters, JobIndexItem, JobSort } from "./types";
 
-const PAGE_SIZE = 10;
-
 export function parseJobFilters(
   params: URLSearchParams | Record<string, string | string[] | undefined>,
 ): JobFilters {
@@ -52,7 +50,7 @@ export function filtersToSearchParams(filters: JobFilters): URLSearchParams {
   if (filters.experienceMax < 30) sp.set("experienceMax", String(filters.experienceMax));
   if (filters.posted) sp.set("posted", filters.posted);
   if (filters.sort !== "relevance") sp.set("sort", filters.sort);
-  if (filters.page > 1) sp.set("page", String(filters.page));
+  // Page param intentionally omitted — job list shows all matches (no pagination).
   return sp;
 }
 
@@ -108,7 +106,7 @@ export function filterJobs(
 export function searchJobs(
   jobs: JobIndexItem[],
   filters: JobFilters,
-): { items: JobIndexItem[]; total: number; pageSize: number } {
+): { items: JobIndexItem[]; total: number } {
   const filtered = filterJobs(jobs, filters);
 
   let ranked = filtered;
@@ -150,10 +148,8 @@ export function searchJobs(
     );
   }
 
-  const total = ranked.length;
-  const start = (filters.page - 1) * PAGE_SIZE;
-  const items = ranked.slice(start, start + PAGE_SIZE);
-  return { items, total, pageSize: PAGE_SIZE };
+  // Candidates see the full filtered list — no pagination.
+  return { items: ranked, total: ranked.length };
 }
 
 export function formatPostedAgo(iso: string, now = Date.now()): string {
