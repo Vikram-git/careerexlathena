@@ -90,7 +90,6 @@ export function JobsSearchClient({
   );
 
   const result = useMemo(() => searchJobs(jobs, filters), [jobs, filters]);
-  const pageCount = Math.max(1, Math.ceil(result.total / result.pageSize));
   const animatedCount = useCountUp(result.total);
   const resultKey = useMemo(
     () =>
@@ -102,7 +101,6 @@ export function JobsSearchClient({
         filters.employmentType,
         filters.workMode,
         filters.sort,
-        filters.page,
       ].join("|"),
     [filters],
   );
@@ -240,26 +238,6 @@ export function JobsSearchClient({
               </div>
             ))
           )}
-
-          {pageCount > 1 ? (
-            <nav className={styles.pagination} aria-label="Pagination">
-              {Array.from({ length: pageCount }, (_, i) => i + 1).map((p) => (
-                <button
-                  key={p}
-                  type="button"
-                  className={
-                    p === filters.page
-                      ? `${styles.pageBtn} ${styles.pageBtnActive}`
-                      : styles.pageBtn
-                  }
-                  onClick={() => update({ page: p })}
-                  aria-current={p === filters.page ? "page" : undefined}
-                >
-                  {p}
-                </button>
-              ))}
-            </nav>
-          ) : null}
         </div>
       </div>
 
