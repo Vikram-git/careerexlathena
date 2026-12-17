@@ -52,9 +52,32 @@ export function PortalMotion() {
           document.documentElement.scrollHeight - window.innerHeight,
         );
         progress!.style.width = `${(y / max) * 100}%`;
-        document
-          .querySelector(".exlc-root header")
-          ?.classList.toggle("exlc-header-scrolled", y > 10);
+        const header = document.querySelector(".exlc-root header");
+        header?.classList.toggle("exlc-header-scrolled", y > 10);
+        const onHome = window.location.pathname === "/";
+        let overDark = true;
+        if (onHome && y > 10) {
+          const navH = 72;
+          const x = Math.min(window.innerWidth - 8, Math.max(8, window.innerWidth * 0.5));
+          const probeY = Math.min(window.innerHeight - 2, navH + 24);
+          const stack = document.elementsFromPoint(x, probeY) || [];
+          overDark = false;
+          for (const el of stack) {
+            if (el.closest(".exlc-root header, .exlc-scroll-progress, .exlc-cursor-glow")) {
+              continue;
+            }
+            overDark = Boolean(
+              el.closest(
+                ".hero, .corp-billboard, .section-ink, .cta-band, .page-hero",
+              ),
+            );
+            break;
+          }
+        }
+        header?.classList.toggle(
+          "exlc-header-light",
+          onHome && y > 10 && !overDark,
+        );
       });
     };
     onScroll();

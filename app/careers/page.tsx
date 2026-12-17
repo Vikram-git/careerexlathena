@@ -3,6 +3,7 @@ import { AosInit } from "@/components/careers/AosInit";
 import { BeWhoYouAre } from "@/components/careers/BeWhoYouAre";
 import { EqualOpportunity } from "@/components/careers/EqualOpportunity";
 import { Hero } from "@/components/careers/Hero";
+import { HomeCarryover } from "@/components/careers/HomeCarryover";
 import { Notices } from "@/components/careers/Notices";
 import { Opportunities } from "@/components/careers/Opportunities";
 import { Overview } from "@/components/careers/Overview";
@@ -36,6 +37,7 @@ export default async function CareersPage({ searchParams }: CareersPageProps) {
       <Hero content={content.hero} />
       <SectionNav items={content.sectionNav} />
       <Overview content={content.overview} />
+      <HomeCarryover />
       <Opportunities
         content={content.opportunities}
         jobs={index.jobs}

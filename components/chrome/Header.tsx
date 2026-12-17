@@ -112,6 +112,7 @@ export function Header() {
 
   const homeActive = pathname === "/";
   const careersActive = pathname.startsWith("/careers");
+  const blogActive = pathname.startsWith("/blog");
   const contactActive = pathname === "/contact";
   const loginHref = loggedIn ? "/dashboard" : "/login";
   const loginLabel = loggedIn ? "Dashboard" : "Log in";
@@ -123,6 +124,11 @@ export function Header() {
           <div className={styles.inner}>
             <Link href="/" className={styles.brand} aria-label="ExlAthena home">
               <BrandLogo className={styles.logo} onDark priority />
+              <BrandLogo
+                className={`${styles.logoAlt} ${styles.logoLight}`}
+                onDark={false}
+                priority
+              />
             </Link>
 
             <nav className={styles.nav} aria-label="Primary">
@@ -183,6 +189,17 @@ export function Header() {
                 </a>
               ))}
 
+              <Link
+                href="/blog"
+                className={
+                  blogActive
+                    ? `${styles.navLink} ${styles.navLinkActive}`
+                    : styles.navLink
+                }
+                aria-current={blogActive ? "page" : undefined}
+              >
+                Blog
+              </Link>
               <Link
                 href="/careers#opportunities"
                 className={
@@ -286,6 +303,17 @@ export function Header() {
               </a>
             ))}
             <Link
+              href="/blog"
+              className={
+                blogActive
+                  ? `${styles.drawerLink} ${styles.drawerLinkActive}`
+                  : styles.drawerLink
+              }
+              onClick={close}
+            >
+              Blog
+            </Link>
+            <Link
               href="/careers#opportunities"
               className={
                 careersActive
@@ -313,7 +341,9 @@ export function Header() {
           />
         ) : null}
       </header>
-      <div className={styles.spacer} aria-hidden="true" />
+      {pathname === "/" ? null : (
+        <div className={styles.spacer} aria-hidden="true" />
+      )}
     </>
   );
 }

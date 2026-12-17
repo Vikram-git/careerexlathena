@@ -1,9 +1,8 @@
 import type { ReactNode } from "react";
 import { getChromeMode } from "@/lib/chrome-mode";
-import { AmbientField } from "./AmbientField";
-import { Footer } from "./Footer";
 import { Header } from "./Header";
 import { PortalMotion } from "./PortalMotion";
+import { SiteAtmosphere, SiteFooter } from "./SiteChrome";
 
 type SiteShellProps = {
   children: ReactNode;
@@ -19,7 +18,7 @@ export function SiteShell({ children }: SiteShellProps) {
 
   return (
     <div className="exlc-root" data-exlc-chrome={mode}>
-      <AmbientField />
+      <SiteAtmosphere />
       <PortalMotion />
       <a href="#exlc-main" className="exlc-skip-link">
         Skip to main content
@@ -28,8 +27,7 @@ export function SiteShell({ children }: SiteShellProps) {
       <main id="exlc-main" className="exlc-main">
         {children}
       </main>
-      {/* Always show company footer on careers — fills end-of-page on mobile */}
-      <Footer />
+      <SiteFooter />
     </div>
   );
 }
